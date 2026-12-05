@@ -1,4 +1,21 @@
 # Sources and licenses
 
+Everything published on the website (`src/`) was written for this project: no third-party photo, icon set, font, CSS framework or JavaScript library is included.
+
 | Item | Source | Owner | License |
 | --- | --- | --- | --- |
+| HTML, CSS and JavaScript in `src/` | Generated with Claude Code from my prompts (see `ai/`), reviewed and edited by me | Anuarbek Alibek | All rights reserved (personal website content) |
+| Text in `src/assets/i18n.js` (kk, ru, en) | Written by me with AI help, reviewed by me | Anuarbek Alibek | All rights reserved |
+| Monogram "AA" (CSS) and `src/assets/favicon.svg` | Made for this site | Anuarbek Alibek | All rights reserved |
+| Fonts | System font stacks (Iowan Old Style / Charter / Georgia, system sans-serif, system monospace); nothing is downloaded | Operating system vendors | Used through the visitor's own system, not redistributed |
+| Photos | None | - | - |
+| Project descriptions | Taken from my own public repositories on github.com/alibekn6 | Anuarbek Alibek | Same as each repository |
+
+Tools used during development (not shipped to visitors):
+
+| Tool | Used for | Owner | License |
+| --- | --- | --- | --- |
+| Mermaid 11 (npm `mermaid`) | Rendering `docs/diagrams/*.mmd` to PNG | Knut Sveidqvist and contributors | MIT |
+| Playwright for Python | Automated browser tests (`tests/check_site.py`) and screenshots | Microsoft | Apache-2.0 |
+| Claude Code (model claude-sonnet-5-5) | AI coding assistant | Anthropic | Commercial service (used within the included plan) |
+| InfinityFree | Free hosting and subdomain | InfinityFree | Free hosting terms of service |
