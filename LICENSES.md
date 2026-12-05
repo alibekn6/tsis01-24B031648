@@ -9,7 +9,7 @@ Everything published on the website (`src/`) was written for this project: no th
 | Monogram "AA" (CSS) and `src/assets/favicon.svg` | Made for this site | Anuarbek Alibek | All rights reserved |
 | Fonts | System font stacks (system sans-serif, with Inter only if it is already installed on the visitor's device; system monospace); nothing is downloaded | Operating system vendors | Used through the visitor's own system, not redistributed |
 | Photos | None | - | - |
-| Visual style | Inspired by the design language of linear.app (dark surfaces, hairline borders, indigo accent); no logo, text, illustration, font file or code of Linear is used | Style idea only: Linear Orbit, Inc.; all CSS written for this site | Not applicable (no material reused) |
+| Visual style | Inspired by the design language of linear.app (dark surfaces, hairline borders, indigo accent); no logo, text, illustration, font file or code of Linear is used | Style idea only: Linear (linear.app); all CSS written for this site | Not applicable (no material reused) |
 | Project descriptions | Taken from my own public repositories on github.com/alibekn6 | Anuarbek Alibek | Same as each repository |
 
 Tools used during development (not shipped to visitors):

@@ -506,6 +506,31 @@ def check_no_hscroll(env):
     return verdict(problems, "no horizontal scroll and visible KK/RU/EN buttons at 320, 375, 768 px in 3 languages")
 
 
+def check_text_200(env):
+    problems = []
+    for lang in LANGS:
+        with open_page(env.browser, env.url("", lang), 320, 700) as (page, log):
+            page.add_style_tag(content="html{font-size:200%}")
+            m = page.evaluate("""() => {
+              const range = document.createRange();
+              range.selectNodeContents(document.querySelector('.site-name'));
+              const root = document.documentElement;
+              return {sw: root.scrollWidth, cw: root.clientWidth,
+                lines: new Set([...range.getClientRects()].map(r => Math.round(r.top))).size,
+                controls: [...document.querySelectorAll('.lang-switch button, [data-testid="menu"]')].map(e => {
+                  const r = e.getBoundingClientRect();
+                  return {id: e.dataset.testid, inside: r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0
+                    && r.right <= root.clientWidth && r.bottom <= innerHeight}; })}; }""")
+        if m["sw"] > m["cw"]:
+            problems.append("%s: scrollWidth %d > %d" % (lang, m["sw"], m["cw"]))
+        if m["lines"] > 2:
+            problems.append("%s: site name on %d lines" % (lang, m["lines"]))
+        outside = [c["id"] for c in m["controls"] if not c["inside"]]
+        if len(m["controls"]) != 4 or outside:
+            problems.append("%s: %d controls, outside the viewport: %s" % (lang, len(m["controls"]), outside))
+    return verdict(problems, "320 px with 200% text in kk, ru, en: no horizontal scroll, name on <= 2 lines, 4 controls in view")
+
+
 def check_menu(env):
     problems = []
     for width in (320, 375):
@@ -727,6 +752,7 @@ CHECKS = [
     ("T-24", [], "content", check_i18n_keys),
     ("T-25", [], "content", check_no_todo),
     ("T-26", ["AC-01", "AC-09"], "compatibility", check_browsers),
+    ("T-27", ["AC-09"], "responsive", check_text_200),
 ]
 
 

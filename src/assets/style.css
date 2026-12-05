@@ -211,6 +211,13 @@ main:focus:not(:focus-visible) {
   cursor: pointer;
 }
 
+/* Touch screens: a taller target (44 px) without widening the control. */
+@media (pointer: coarse) {
+  .lang-switch button {
+    min-height: 2.75rem;
+  }
+}
+
 .lang-switch button:hover {
   color: var(--text);
 }
@@ -294,6 +301,25 @@ main:focus:not(:focus-visible) {
 
 /* The menu is a panel below the header on narrow screens. */
 @media (max-width: 719.98px) {
+  /* Enlarged text: the controls move to new rows instead of crushing the name
+     or leaving the screen. With room for everything it is still one row. */
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .site-name {
+    flex: 1 1 0; /* takes the free space, never narrower than its longest word */
+  }
+
+  .menu-button {
+    margin-left: auto; /* stays on the right when it wraps */
+  }
+
+  .section-nav {
+    flex-basis: 100%; /* own row without JavaScript */
+  }
+
   .js .section-nav {
     display: none;
     position: absolute;

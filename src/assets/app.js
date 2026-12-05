@@ -258,8 +258,30 @@ const CONTACT_EMAIL = "TODO-public-email@example.com";
     });
   }
 
+  /* ---------- Header offset ---------- */
+
+  /* The sticky header gets taller when its items wrap (enlarged text, tablet
+     widths). The menu panel height and the anchor offset in style.css both read
+     --header-offset, so it is kept equal to the real header height. */
+  function initHeaderOffset() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+
+    function sync() {
+      root.style.setProperty("--header-offset", header.offsetHeight + "px");
+    }
+
+    sync();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(sync).observe(header);
+    } else {
+      window.addEventListener("resize", sync);
+    }
+  }
+
   initForm();
   initLanguage();
   initMenu();
   initReveal();
+  initHeaderOffset();
 })();
