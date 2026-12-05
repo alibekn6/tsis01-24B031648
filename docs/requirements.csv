@@ -10,7 +10,7 @@ FR-08,FR,,Contact section gives professional links and a contact form that valid
 FR-09,FR,,"Privacy section states what the site stores, what it does not collect and what was intentionally omitted",high,2
 FR-10,FR,,Header navigation links to every section; on narrow screens it collapses into a menu button,high,1
 FR-11,FR,,A 404 page in the current language leads the visitor back to the home page,low,2
-FR-12,FR,,"Every page carries the grader markers and metadata: data-testid lang-kk / lang-ru / lang-en (and menu on mobile), data-section blocks, meta charset utf-8, viewport meta and a meaningful title in the current language",high,1
+FR-12,FR,,"Every page carries the grader markers and metadata: data-testid lang-kk / lang-ru / lang-en, meta charset utf-8, viewport meta and a meaningful title in the current language; index.html also has the mobile menu button (data-testid menu) and the eight data-section blocks",high,1
 NFR-01,NFR,,Responsiveness: layouts work from 320 px to 1920 px wide; a 375 px screen has no horizontal scrolling,high,1
 NFR-02,NFR,,"Usability: the KK / RU / EN buttons are always visible in the header on every main page, also on mobile, the current language is marked, and switching takes one click",high,1
 NFR-03,NFR,,"Accessibility: WCAG 2.1 AA basics: alt text on every image, text contrast at least 4.5:1, keyboard navigation with visible focus, skip link, labelled form fields",high,1

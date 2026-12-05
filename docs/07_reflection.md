@@ -1,10 +1,34 @@
 # Reflection (400-600 words)
 
+Draft of 5 December 2026, written before deployment. The launch paragraph will be updated after the site is on InfinityFree.
+
 ## From first prompt to launch
+
+I started with documents, not code: requirements with IDs, a content inventory and a design with wireframes. The first AI exchange was only a review of those requirements, and it already changed the plan: it found that the grader's markers were in no requirement, that "one click" language switching conflicted with buttons hidden in a mobile menu, and that InfinityFree sets its own anti-bot cookie, which my privacy text would have denied.
+
+The initial prompt for the code pointed the agent to these files and listed nine hard requirements. The first output was usable at once, and it also showed the main risk of vibe coding: it called me a "Software Engineering student" because the course has that name. My major was not in the inventory, so this was an invented fact, and I removed it.
+
+After seeing the first version I changed the design completely, from a warm "notebook" page to a dark style inspired by Linear. Because content, structure and presentation were separate, and because I listed every attribute that must not change, the redesign replaced one stylesheet and the tests gave the same result before and after.
+
+The most useful exchanges were the narrow ones. For debugging I gave exact numbers (scrollWidth 358 at 320 px with 200% text); the agent's arithmetic reproduced exactly 358, which convinced me that the cause was right. For refactoring I named four problems; the agent disagreed with two of them, and it was right both times.
 
 ## What I verified
 
+The agent was never allowed to run commands, so nothing counts as working until I ran it. I ran the 27 automated checks in Chromium, Firefox and WebKit after every change, compared screenshots pixel by pixel after the refactoring, recalculated the contrast ratios, tested the site under its real security headers with a small local server, and reproduced each review finding with a script before fixing it. I checked factual claims about InfinityFree in its own forum, and that check corrected me: I had assumed manual certificate renewal, which is not true for free subdomains.
+
+Two tests still fail, and I report them as FAIL: the education facts and other personal content are placeholders until I enter the real ones.
+
 ## Remaining limitations
+
+- The site is not deployed yet, so HTTPS, the redirect, the 404 mapping and the response headers are untested on the host.
+- No other person has tested it yet; the task sheet is ready.
+- Without JavaScript only the English text is shown.
+- The contact form depends on a mail client on the visitor's device.
+- There is only a dark theme, and the header takes two rows on tablets.
+- The Kazakh and Russian texts were drafted with AI and still need my careful native reading.
 
 ## Next improvement
 
+First the open items above: real content, deployment, the hosted test run and the user test. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
+
+What I take from this work: the AI was fast at producing code and good at finding problems, but every important result needed my own measurement. The exchanges where I supplied files, constraints and numbers gave answers I could check; the review's guesses about hosting could not be checked from a desk and stay on my list.

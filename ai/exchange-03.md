@@ -64,7 +64,7 @@ Tool calls made by the agent (12 turns):
 - Read: src/.htaccess
 - Write: tests/check_site.py (39925 characters)
 
-Final answer, verbatim (quoted so that its own headings stay inside this section):
+Final answer, verbatim (quoted so that its own headings stay inside this section; the only edit is that my home directory path is shortened to `~`):
 
 > I wrote `tests/check_site.py` (about 480 lines, a bit over your 450 target) and have not run it, as you asked. I haven't checked it with a syntax pass or against the site, so the first run may turn up script bugs as well as site bugs.
 >
@@ -120,7 +120,7 @@ Final answer, verbatim (quoted so that its own headings stay inside this section
 >   - T-17 expects focus to move to `#main` after Enter, and WebKit may differ.
 >   - T-22 may be sensitive to the host's anti-bot redirect.
 
-The full machine log of this exchange (every message and tool call) is in [docs/evidence/ai-raw/exchange-03.jsonl](../docs/evidence/ai-raw/exchange-03.jsonl).
+The machine log of this exchange (every message, tool call and tool result; local machine details removed) is in [docs/evidence/ai-raw/exchange-03.jsonl](../docs/evidence/ai-raw/exchange-03.jsonl).
 
 ## Output used
 tests/check_site.py as written (26 checks T-01 ... T-26, usable with chromium, firefox and webkit, `--external` for link status, `--json` for results). Its results are the automated part of docs/tests.csv, and its "Not fully automated" list became the plan for the manual tests (translation quality, real mail client, real phone, hosted 404 and HTTPS).

@@ -55,7 +55,7 @@ Tool calls made by the agent (18 turns):
 - Grep: {"pattern": "radius|label-font|var\\(--mono\\)", "path": "src/assets/style.css", "output_mode": "content
 - Edit: src/assets/style.css (replace 63 -> 69 characters)
 
-Final answer, verbatim (quoted so that its own headings stay inside this section):
+Final answer, verbatim (quoted so that its own headings stay inside this section; the only edit is that my home directory path is shortened to `~`):
 
 > The last replacement also hit the new property's own definition and made it refer to itself (`style.css:30`). I'm fixing that now.
 >
@@ -110,7 +110,7 @@ Final answer, verbatim (quoted so that its own headings stay inside this section
 > - **Cache version:** the HTML still loads `?v=3`. Under your release convention, bump it to `?v=4` in both HTML files before uploading.
 > - **Design document:** `docs/03_design.md` still says `app.js` has three parts. It could mention the section fade-in and header offset too, so it matches what you show at the demonstration.
 
-The full machine log of this exchange (every message and tool call) is in [docs/evidence/ai-raw/exchange-06.jsonl](../docs/evidence/ai-raw/exchange-06.jsonl).
+The machine log of this exchange (every message, tool call and tool result; local machine details removed) is in [docs/evidence/ai-raw/exchange-06.jsonl](../docs/evidence/ai-raw/exchange-06.jsonl).
 
 ## Output used
 - The restructured app.js: a `CONFIG` object, `languageSwitcher` with private state and `init` / `onChange` / `t`, `initMobileMenu`, `initContactForm` (subscribes with `language.onChange(render)` instead of the mutable outer variable), `initSectionReveal`, `initHeaderOffset`.

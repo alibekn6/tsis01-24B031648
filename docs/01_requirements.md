@@ -46,7 +46,7 @@ In scope:
 | RK-01 | The AI tool invents achievements, subjects or projects that are not true | High | High | Every fact comes from the content inventory (docs/02); generated text is checked line by line against it |
 | RK-02 | Machine translation gives wrong or unnatural Kazakh | Medium | High | The student reviews every Kazakh and Russian string; terminology table kept in AGENTS.md |
 | RK-03 | Oversharing personal data in a public site and a public repository | Medium | High | Public/private/omitted classification before writing content; no phone, address, grades or documents |
-| RK-04 | InfinityFree HTTPS certificate not issued or mixed content | Medium | High | Issue the free certificate in the control panel, force HTTPS in .htaccess, use only relative or https:// URLs |
+| RK-04 | InfinityFree HTTPS certificate not active or mixed content | Medium | High | Check the certificate in the control panel right after creating the subdomain, force HTTPS in .htaccess, use only relative or https:// URLs |
 | RK-05 | Free AI plan limits run out before the deadline | Medium | Medium | Prompts carry full context (requirements, repo map) so that each exchange produces usable output |
 | RK-06 | Layout breaks on small screens or with long Kazakh words | Medium | Medium | Test at 320 / 375 / 768 / 1280 px in every language; `overflow-wrap: anywhere` on long words |
 | RK-07 | Contact form used for spam | Low | Low | No server storage; the form only opens the visitor's own mail client |
@@ -68,19 +68,21 @@ Priorities use MoSCoW-style levels from requirements.csv (high = must, medium = 
 
 | Rank | Item | Requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Page skeleton with semantic sections, data-section markers and metadata | FR-02, FR-03, FR-04, FR-10, FR-12 | high | 1 | planned |
-| 2 | Language switcher, dictionary file, html lang, localStorage | FR-01, NFR-02, NFR-07, NFR-08 | high | 1 | planned |
-| 3 | Responsive layout and mobile menu | FR-10, NFR-01 | high | 1 | planned |
-| 4 | Accessibility basics: skip link, focus, alt text, contrast | NFR-03 | high | 1 | planned |
-| 5 | Projects with public links (own public repositories only) | FR-06, NFR-05 | high | 2 | planned |
-| 6 | Contact form with validation in three languages | FR-08 | high | 2 | planned |
-| 7 | Activities, plans and privacy sections | FR-05, FR-07, FR-09, NFR-04 | high | 2 | planned |
-| 8 | 404 page | FR-11 | low | 2 | planned |
-| 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06, AC-14 | high | 2 | planned |
-| 10 | Deployment to InfinityFree and hosted tests | Task T8 | high | 2 | planned |
+| 1 | Page skeleton with semantic sections, data-section markers and metadata | FR-02, FR-03, FR-04, FR-10, FR-12 | high | 1 | done (education facts TODO) |
+| 2 | Language switcher, dictionary file, html lang, localStorage | FR-01, NFR-02, NFR-07, NFR-08 | high | 1 | done |
+| 3 | Responsive layout and mobile menu | FR-10, NFR-01 | high | 1 | done |
+| 4 | Accessibility basics: skip link, focus, alt text, contrast | NFR-03 | high | 1 | done |
+| 5 | Projects with public links (own public repositories only) | FR-06, NFR-05 | high | 2 | done |
+| 6 | Contact form with validation in three languages | FR-08 | high | 2 | done (public email still TODO) |
+| 7 | Activities, plans and privacy sections | FR-05, FR-07, FR-09, NFR-04 | high | 2 | structure done, content TODO |
+| 8 | 404 page | FR-11 | low | 2 | done |
+| 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06, AC-14 | high | 2 | done locally; hosted check open |
+| 10 | Deployment to InfinityFree and hosted tests | Task T8 | high | 2 | open |
 
 **Iteration 1 (5 December 2026):** structure, language switching, responsive layout and accessibility basics. Goal: a local version that passes the automated marker checks.
 
 **Iteration 2 (5-6 December 2026):** remaining content sections, contact form, 404, security and performance pass, agentic review fixes, deployment and hosted tests.
+
+Changes between the iterations that were not in the first plan: the complete visual redesign in a dark Linear-inspired style (my decision after seeing the first version, AI exchange 04), the fix for enlarged text (D-03 ... D-05) and the nine changes that came out of the agentic review (docs/05_ai_review.md).
 
 What changed after each supervision checkpoint is recorded in [08_checkpoints.md](08_checkpoints.md).

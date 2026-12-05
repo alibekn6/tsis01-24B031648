@@ -23,7 +23,7 @@ A static site with no server-side code, so it runs unchanged on InfinityFree, on
 | File | Responsibility |
 | --- | --- |
 | `index.html` | Semantic structure: `header` (name, `nav`, language buttons, menu button), `main` with eight `section` elements (`data-section` = intro, education, subjects, activities, projects, plans, contact, privacy), `footer`. Every text node has a `data-i18n` key; the English text inside is the fallback when JavaScript is off |
-| `404.html` | Same header and footer, a short message and a link home |
+| `404.html` | Header with the name and the three language buttons (no section menu, because the page has no sections), a short message, a link home and the footer |
 | `assets/i18n.js` | Content: `window.I18N = { kk: {...}, ru: {...}, en: {...} }` with identical keys, including page titles, meta descriptions, alt texts and validation messages |
 | `assets/app.js` | Behaviour in named parts inside one file: `CONFIG` (recipient, languages, storage key), `languageSwitcher` (owns the current language, notifies listeners with `onChange`), `initMobileMenu`, `initContactForm` (validation and mailto: draft; re-renders on language change), `initSectionReveal` (fade-in on scroll) and `initHeaderOffset` (keeps the CSS variable `--header-offset` equal to the real header height) |
 | `assets/style.css` | Presentation: CSS custom properties (colours, fonts, spacing), mobile-first layout, breakpoints 720 px and 1024 px, `prefers-reduced-motion`, print and forced-colours rules |
@@ -51,7 +51,7 @@ Only the general style was taken as inspiration; no Linear logo, text, illustrat
 - Below 720 px the section links move into a menu opened by the menu button (`aria-expanded`, `aria-controls`); it closes after a link is chosen or Escape is pressed. The KK / RU / EN buttons stay in the header at every width (change after AI exchange 01: one click on every screen).
 - A skip link ("Skip to content") is the first focusable element.
 - The current language button has `aria-pressed="true"`, so the visitor always sees where they are.
-- 404 page: header, message, link back to `/`.
+- 404 page: name and language buttons in the header, message, link back to `/`. It has no menu button: the language buttons are not inside a menu, so the `data-testid="menu"` marker is needed only on `index.html`.
 
 ## Language switching
 

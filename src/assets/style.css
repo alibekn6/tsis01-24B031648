@@ -21,6 +21,7 @@
 
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
+  --field-border: rgba(255, 255, 255, 0.38); /* 3.5:1 on the page: WCAG 1.4.11 for form fields */
   --glow: rgba(94, 106, 210, 0.18);
 
   /* Inter is used only if the visitor already has it; nothing is downloaded. */
@@ -231,7 +232,7 @@ main:focus:not(:focus-visible) {
 .lang-switch button[aria-pressed="true"] {
   background: var(--surface-active);
   color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  box-shadow: inset 0 0 0 1px var(--field-border); /* the pressed state is not shown by colour alone */
 }
 
 .lang-switch button:focus-visible {
@@ -692,7 +693,7 @@ main {
   padding: 0.625rem 0.75rem;
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   font: 1rem/1.5 var(--sans);
 }

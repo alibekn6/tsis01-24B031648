@@ -49,7 +49,7 @@ Tool calls made by the agent (8 turns):
 - Edit: tests/check_site.py (replace 20 -> 1563 characters)
 - Edit: tests/check_site.py (replace 67 -> 122 characters)
 
-Final answer, verbatim (quoted so that its own headings stay inside this section):
+Final answer, verbatim (quoted so that its own headings stay inside this section; the only edit is that my home directory path is shortened to `~`):
 
 > The numbers explain the 358 px exactly, so I'm making the fix now.
 >
@@ -115,7 +115,7 @@ Final answer, verbatim (quoted so that its own headings stay inside this section
 >
 > I didn't update anything in `docs/`, so add D-03 and T-27 to your records there.
 
-The full machine log of this exchange (every message and tool call) is in [docs/evidence/ai-raw/exchange-05.jsonl](../docs/evidence/ai-raw/exchange-05.jsonl).
+The machine log of this exchange (every message, tool call and tool result; local machine details removed) is in [docs/evidence/ai-raw/exchange-05.jsonl](../docs/evidence/ai-raw/exchange-05.jsonl).
 
 ## Output used
 - The root-cause analysis: the mobile header was a grid `minmax(0, 1fr) auto auto` whose rem-sized controls need 334 px at 200% while only 272 px are available; the name column shrinks to zero and `overflow-wrap: break-word` breaks the name between letters. The calculated right edge (24 + 334 = 358 px) matches my measurement exactly.

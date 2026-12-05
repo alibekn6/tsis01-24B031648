@@ -16,6 +16,10 @@ const CONTACT_EMAIL = "TODO-public-email@example.com";
 
   var root = document.documentElement;
 
+  /* Without the dictionary (i18n.js failed to load) the page stays as it is
+     without JavaScript: English text, section links visible, form disabled. */
+  if (!window.I18N) return;
+
   /* ---------- Language switcher ---------- */
 
   /* Owns the current language: chooses it, translates the page, remembers the
@@ -63,7 +67,7 @@ const CONTACT_EMAIL = "TODO-public-email@example.com";
 
     /* Returns undefined for a missing key and reports it once. */
     function t(key) {
-      var text = window.I18N[currentLang][key];
+      var text = (window.I18N[currentLang] || {})[key];
       var id = currentLang + ":" + key;
       if (text === undefined && !warned[id]) {
         warned[id] = true;
@@ -170,6 +174,17 @@ const CONTACT_EMAIL = "TODO-public-email@example.com";
       }
     });
 
+    /* Tabbing past the last link or clicking the page closes the panel, so it
+       never stays open over the content. */
+    nav.addEventListener("focusout", function (event) {
+      var next = event.relatedTarget;
+      if (isOpen() && next && !nav.contains(next) && next !== button) setOpen(false);
+    });
+
+    document.addEventListener("click", function (event) {
+      if (isOpen() && !event.target.closest(".site-header")) setOpen(false);
+    });
+
     window.matchMedia("(min-width: 720px)").addEventListener("change", function () {
       setOpen(false);
     });
@@ -238,10 +253,14 @@ const CONTACT_EMAIL = "TODO-public-email@example.com";
       note.hidden = draftUrl === "";
       noteText.textContent = draftUrl ? language.t("form.note") : "";
       noteAddress.textContent = draftUrl ? CONFIG.recipient : "";
+      /* The fallback link is the plain address: a long message makes the draft
+         URL several thousand characters, which some mail programs refuse. */
       if (draftUrl) {
-        noteAddress.href = draftUrl;
+        noteAddress.href = "mailto:" + CONFIG.recipient;
+        form.setAttribute("data-draft-url", draftUrl); /* read by test T-14 */
       } else {
         noteAddress.removeAttribute("href");
+        form.removeAttribute("data-draft-url");
       }
     }
 
@@ -260,10 +279,16 @@ const CONTACT_EMAIL = "TODO-public-email@example.com";
 
     fields.forEach(function (field) {
       field.input.addEventListener("input", function () {
+        var changed = false;
+        if (draftUrl) {
+          draftUrl = ""; /* the prepared draft no longer matches the fields */
+          changed = true;
+        }
         if (field.invalid && field.isValid(valueOf(field))) {
           setInvalid(field, false);
-          render();
+          changed = true;
         }
+        if (changed) render();
       });
     });
 
@@ -281,7 +306,10 @@ const CONTACT_EMAIL = "TODO-public-email@example.com";
       }
     });
 
-    language.onChange(render);
+    language.onChange(function () {
+      if (draftUrl) draftUrl = buildDraftUrl(); /* subject and labels in the new language */
+      render();
+    });
 
     /* Disabled in the HTML so that nothing can be submitted without this script. */
     form.querySelector('[type="submit"]').disabled = false;

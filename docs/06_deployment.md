@@ -6,7 +6,7 @@ Task T8. **Status on 5 December 2026: not deployed yet.** The site is finished a
 
 | Platform | Used for | HTTPS |
 | --- | --- | --- |
-| InfinityFree (free hosting, free subdomain) | Public website | TODO: free SSL certificate issued in the control panel; `.htaccess` redirects http:// to https:// |
+| InfinityFree (free hosting, free subdomain) | Public website | TODO: confirm that the free subdomain has its SSL certificate active (InfinityFree's forum says free subdomains get SSL by default); `.htaccess` redirects http:// to https:// |
 | GitHub (public repository) | Source code, documents, release tag | Yes (github.com is HTTPS only) |
 
 ## Public URL
@@ -30,7 +30,7 @@ TODO after upload: `docs/evidence/hosted-desktop-kk.png`, `hosted-desktop-ru.png
 Planned procedure (the same automated script as for the local version, plus manual checks on a phone):
 
 1. Upload the contents of `src/` (including the hidden `.htaccess`) to `htdocs/` with the File Manager.
-2. Request the free SSL certificate for the subdomain and wait until it is active.
+2. Check in the control panel that the SSL certificate of the subdomain is active (request it there if it is not) and wait until `https://` opens without a warning.
 3. Run `python3 tests/check_site.py https://<subdomain>/ --browsers chromium,firefox,webkit --external --json docs/evidence/hosted-results.json`.
 4. Open the site on a real phone; check KK / RU / EN, the menu, every section, Kazakh letters, the contact form and a wrong URL (404 page).
 5. Open `http://<subdomain>/` and confirm the redirect to `https://`.

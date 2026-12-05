@@ -88,7 +88,7 @@ Tool calls made by the agent (19 turns):
 - Grep: {"pattern": "^    \"[A-Za-z0-9.]+\":", "path": "src/assets/i18n.js", "output_mode": "count"}
 - Grep: {"pattern": "data-i18n(-attr)?=\"[^\"]+\"", "path": "src", "output_mode": "content", "-o": true}
 
-Final answer, verbatim (quoted so that its own headings stay inside this section):
+Final answer, verbatim (quoted so that its own headings stay inside this section; the only edit is that my home directory path is shortened to `~`):
 
 > I created the seven files in `src/`. I ran no commands, so nothing has been tested in a browser. I checked by reading the code, plus a search showing 270 dictionary entries, which matches 90 keys per language (a count, not a key-by-key comparison).
 >
@@ -150,7 +150,7 @@ Final answer, verbatim (quoted so that its own headings stay inside this section
 > - After upload, check the redirect, the custom 404 and the response headers on InfinityFree, and that its anti-bot check still works with the security policy.
 > - The existing `src/.gitkeep` is still there; you can delete it or leave it out of the upload. `.htaccess` is a hidden file, so make sure it gets uploaded.
 
-The full machine log of this exchange (every message and tool call) is in [docs/evidence/ai-raw/exchange-02.jsonl](../docs/evidence/ai-raw/exchange-02.jsonl).
+The machine log of this exchange (every message, tool call and tool result; local machine details removed) is in [docs/evidence/ai-raw/exchange-02.jsonl](../docs/evidence/ai-raw/exchange-02.jsonl).
 
 ## Output used
 All seven generated files were kept as the first version (commit 253e491): index.html, 404.html, style.css, app.js, i18n.js (90 keys in each of kk, ru, en), favicon.svg and .htaccess. Screenshots of this first usable output are in docs/evidence/first-output/.

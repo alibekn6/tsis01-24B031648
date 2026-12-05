@@ -46,7 +46,7 @@ Tool calls made by the agent (5 turns):
 - Read: docs/02_content_privacy.md
 - Read: AGENTS.md
 
-Final answer, verbatim (quoted so that its own headings stay inside this section):
+Final answer, verbatim (quoted so that its own headings stay inside this section; the only edit is that my home directory path is shortened to `~`):
 
 > # Review of the draft (no files edited)
 >
@@ -125,7 +125,7 @@ Final answer, verbatim (quoted so that its own headings stay inside this section
 > 2. **Add the missing AC** for grader markers, page metadata, HTTPS/links and language fallback; keep language buttons always visible.
 > 3. **Close content TODOs and align priorities**, making all required content high.
 
-The full machine log of this exchange (every message and tool call) is in [docs/evidence/ai-raw/exchange-01.jsonl](../docs/evidence/ai-raw/exchange-01.jsonl).
+The machine log of this exchange (every message, tool call and tool result; local machine details removed) is in [docs/evidence/ai-raw/exchange-01.jsonl](../docs/evidence/ai-raw/exchange-01.jsonl).
 
 ## Output used
 - Section A (gaps): added FR-12 (grader markers and metadata), US-11, AC-13 (markers, meta, alt text on both pages), AC-14 (HTTPS redirect, no broken links, no http:// assets) and AC-15 (first-visit language and blocked localStorage).

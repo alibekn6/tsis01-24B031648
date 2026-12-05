@@ -70,7 +70,7 @@ Tool calls made by the agent (28 turns):
 - Write: src/assets/favicon.svg (547 characters)
 - Grep: {"pattern": "(?i)notebook|serif|teal|warm|paper|prefers-color-scheme|dark mode|dark theme|\\?v=1", "glob": "{README.md,AGENTS.md,docs/*.md,docs/diagrams/*,docs/
 
-Final answer, verbatim (quoted so that its own headings stay inside this section):
+Final answer, verbatim (quoted so that its own headings stay inside this section; the only edit is that my home directory path is shortened to `~`):
 
 > Now I have the full picture, including what the checker measures. I'll start with the stylesheet.
 >
@@ -134,7 +134,7 @@ Final answer, verbatim (quoted so that its own headings stay inside this section
 >
 > To check, serve `src/` and run `python3 tests/check_site.py http://localhost:8080/`. T-25, and the TODO part of T-08, should still fail while the placeholders remain. If your docs or screenshots describe the old notebook look, they'll need updating too.
 
-The full machine log of this exchange (every message and tool call) is in [docs/evidence/ai-raw/exchange-04.jsonl](../docs/evidence/ai-raw/exchange-04.jsonl).
+The machine log of this exchange (every message, tool call and tool result; local machine details removed) is in [docs/evidence/ai-raw/exchange-04.jsonl](../docs/evidence/ai-raw/exchange-04.jsonl).
 
 ## Output used
 - The rewritten src/assets/style.css, the small markup changes in index.html and 404.html (hero buttons, pill with the role line, section labels, `?v=2`) and the new favicon, all kept.

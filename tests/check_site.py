@@ -127,10 +127,10 @@ class Env:
 
 
 @contextmanager
-def open_page(browser, url=None, width=1280, height=800, locale="en-US", init_script=None):
+def open_page(browser, url=None, width=1280, height=800, locale="en-US", init_script=None, bypass_csp=False):
     """New isolated context + page at a given viewport; loads url when given."""
     context = browser.new_context(viewport={"width": width, "height": height}, locale=locale,
-                                  reduced_motion="reduce")
+                                  reduced_motion="reduce", bypass_csp=bypass_csp)
     context.set_default_timeout(10000)
     if init_script:
         context.add_init_script(init_script)
@@ -477,8 +477,8 @@ def check_mailto(env):
         texts = i18n(page)["kk"]
         fill_and_submit(page, name, email, message)
         page.wait_for_timeout(300)
-        # app.js puts the same draft URL into the fallback link, so read it from there.
-        url = page.get_attribute("#form-note-address", "href") or ""
+        # app.js stores the draft URL it navigates to on the form (the fallback link is the plain address).
+        url = page.get_attribute("#contact-form", "data-draft-url") or ""
         note = page.inner_text("#form-note-text").strip() if page.is_visible("#form-note") else ""
         shown_address = page.inner_text("#form-note-address").strip()
     parts = urlsplit(url)
@@ -509,7 +509,8 @@ def check_no_hscroll(env):
 def check_text_200(env):
     problems = []
     for lang in LANGS:
-        with open_page(env.browser, env.url("", lang), 320, 700) as (page, log):
+        # bypass_csp: the hosted site sends style-src 'self', which would block this injected <style>.
+        with open_page(env.browser, env.url("", lang), 320, 700, bypass_csp=True) as (page, log):
             page.add_style_tag(content="html{font-size:200%}")
             m = page.evaluate("""() => {
               const range = document.createRange();
