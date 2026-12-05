@@ -26,12 +26,24 @@ A static site with no server-side code, so it runs unchanged on InfinityFree, on
 | `404.html` | Same header and footer, a short message and a link home |
 | `assets/i18n.js` | Content: `window.I18N = { kk: {...}, ru: {...}, en: {...} }` with identical keys, including page titles, meta descriptions, alt texts and validation messages |
 | `assets/app.js` | Behaviour in three small parts: language switcher, mobile menu, contact form validation |
-| `assets/style.css` | Presentation: CSS custom properties, mobile-first layout, breakpoints 720 px and 1024 px, `prefers-reduced-motion` support |
+| `assets/style.css` | Presentation: CSS custom properties (colours, fonts, spacing), mobile-first layout, breakpoints 720 px and 1024 px, `prefers-reduced-motion`, print and forced-colours rules |
 | `.htaccess` | Redirect HTTP to HTTPS, `ErrorDocument 404 /404.html`, basic security headers |
 
 All file names are lowercase (the host is case-sensitive), `404.html` uses root-relative asset paths (`/assets/...`) so it works for nested missing URLs, and CSS/JS links carry a version query (`?v=1`) so that visitors do not keep an old cached copy after an upload.
 
 Content (i18n.js), structure (HTML) and presentation (CSS) are separate files, so a text change never touches layout code.
+
+## Visual design
+
+The first generated version had a warm "notebook" look (off-white paper, serif headings, teal accent; screenshots in `evidence/first-output/`). In iteration 2 it was replaced by a dark style inspired by Linear's design language (AI exchange 04):
+
+- Near-black background `#08090a` with slightly lighter surfaces, hairline borders `rgba(255,255,255,0.08)`, one indigo accent (`#5e6ad2` for the button, `#828fff` for links).
+- One system sans-serif stack for all text (Inter only if the visitor already has it; nothing is downloaded), tight heading tracking, monospace only for small labels and tags.
+- Sticky translucent header with blur, hero with a pill, large name, short lead and two buttons, bordered panels and cards, pills for technology tags.
+- Measured contrast (WCAG formula): text 18.7:1, secondary text 6.1:1 (5.6:1 on cards), links 6.9:1, error text 7.9:1, white on the button 4.7:1.
+- Unfinished content is impossible to miss: every TODO placeholder is an amber dashed pill.
+
+Only the general style was taken as inspiration; no Linear logo, text, illustration, font file or code is used.
 
 ## Navigation
 
@@ -65,7 +77,8 @@ Sequence: [diagrams/sequence-language.mmd](diagrams/sequence-language.mmd).
 | D-02 | One page with client-side translation from a single dictionary (`i18n.js` + `data-i18n` keys) | Three copies of every page (`/kk/`, `/ru/`, `/en/`); PHP that picks the language on the server | One source of truth for structure; switching is instant and keeps the scroll position; a missing key is easy to find automatically | Search engines and visitors without JavaScript see only the English fallback; the dictionary must be kept in sync by hand |
 | D-03 | Contact form validated in the browser that opens a `mailto:` link | PHP form on InfinityFree with a database; third-party form service | No visitor data stored on the server, nothing to leak, no spam inbox, no third-party tracking; works on free hosting | Needs a mail client on the visitor's device; one public email address has to be published |
 | D-04 | One long page with anchors instead of several pages | Separate pages per section | Simple navigation, one place to test the language buttons, fewer files to upload | Long scroll on phones (reduced with the menu and compact cards) |
+| D-05 | Dark theme only, system fonts only | Light and dark themes through `prefers-color-scheme`; self-hosted Inter font files | One palette to test for contrast in three languages; zero font downloads keeps the page under 60 KB and avoids licensing files | Visitors who prefer a light page do not get one (print styles switch to black on white); typography differs slightly between operating systems |
 
 ## Reused components
 
-No third-party component, library, font, icon set or photo is reused: CSS, JavaScript and the few SVG shapes are written for this site, and fonts are the system font stack. The design references from the lecture (karpathy.ai, mihaileric.com, lexfridman.com) were studied for structure and tone only. See [LICENSES.md](../LICENSES.md).
+No third-party component, library, font, icon set or photo is reused: CSS, JavaScript and the few SVG shapes are written for this site, and fonts are the system font stack. The design references from the lecture (karpathy.ai, mihaileric.com, lexfridman.com) were studied for structure and tone, and linear.app for the visual style (dark surfaces, hairline borders, tight headings); nothing was copied from any of them. See [LICENSES.md](../LICENSES.md).

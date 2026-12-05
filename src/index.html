@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Anuarbek Alibek — student at KBTU</title>
   <meta name="description" content="Personal page of Anuarbek Alibek, a student at KBTU in Almaty: education, subjects, projects and contact." data-i18n-attr="content:meta.description">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=1">
+  <link rel="stylesheet" href="assets/style.css?v=2">
   <script src="assets/i18n.js?v=1" defer></script>
   <script src="assets/app.js?v=1" defer></script>
 </head>
@@ -50,14 +50,19 @@
     <section id="intro" data-section="intro" class="section intro">
       <div class="monogram" role="img" aria-label="Monogram with the initials AA" data-i18n-attr="aria-label:intro.monogram">AA</div>
       <div class="intro-text">
-        <h1 data-i18n="name">Anuarbek Alibek</h1>
         <p class="role" data-i18n="intro.role">Student at KBTU, Almaty</p>
+        <h1 data-i18n="name">Anuarbek Alibek</h1>
         <h2 data-i18n="intro.heading">About this page</h2>
-        <p data-i18n="intro.text">I study at KBTU in Almaty. This page brings together my education, course subjects, public projects from GitHub and a way to contact me.</p>
+        <p class="lead" data-i18n="intro.text">I study at KBTU in Almaty. This page brings together my education, course subjects, public projects from GitHub and a way to contact me.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#projects" data-i18n="nav.projects">Projects</a>
+          <a class="button button-ghost" href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
       </div>
     </section>
 
     <section id="education" data-section="education" class="section">
+      <p class="eyebrow" aria-hidden="true" data-i18n="nav.education">Education</p>
       <h2 data-i18n="education.heading">Education</h2>
       <dl class="facts">
         <div>
@@ -84,6 +89,7 @@
     </section>
 
     <section id="subjects" data-section="subjects" class="section">
+      <p class="eyebrow" aria-hidden="true" data-i18n="nav.subjects">Subjects</p>
       <h2 data-i18n="subjects.heading">Subjects</h2>
       <ul class="cards">
         <li class="card">
@@ -117,6 +123,7 @@
     </section>
 
     <section id="activities" data-section="activities" class="section">
+      <p class="eyebrow" aria-hidden="true" data-i18n="nav.activities">Activities</p>
       <h2 data-i18n="activities.heading">Activities</h2>
       <h3 data-i18n="activities.extraHeading">Extracurricular</h3>
       <p data-i18n="activities.nfactorial">nFactorial Incubator 2025: homework projects such as a flashcards study app.</p>
@@ -127,6 +134,7 @@
     </section>
 
     <section id="projects" data-section="projects" class="section">
+      <p class="eyebrow" aria-hidden="true" data-i18n="nav.projects">Projects</p>
       <h2 data-i18n="projects.heading">Projects</h2>
       <p data-i18n="projects.lead">Selected public repositories of mine on GitHub. Links open in a new tab.</p>
       <ul class="cards cards-projects">
@@ -168,6 +176,7 @@
     </section>
 
     <section id="plans" data-section="plans" class="section">
+      <p class="eyebrow" aria-hidden="true" data-i18n="nav.plans">Plans</p>
       <h2 data-i18n="plans.heading">Plans</h2>
       <h3 data-i18n="plans.studyHeading">Study</h3>
       <p class="todo" data-i18n="plans.study">TODO: describe future study plans</p>
@@ -176,6 +185,7 @@
     </section>
 
     <section id="contact" data-section="contact" class="section">
+      <p class="eyebrow" aria-hidden="true" data-i18n="nav.contact">Contact</p>
       <h2 data-i18n="contact.heading">Contact</h2>
       <p>
         <a href="https://github.com/alibekn6" target="_blank" rel="noopener noreferrer" data-i18n="contact.github">My GitHub profile: alibekn6</a>
@@ -211,6 +221,7 @@
     </section>
 
     <section id="privacy" data-section="privacy" class="section">
+      <p class="eyebrow" aria-hidden="true" data-i18n="nav.privacy">Privacy</p>
       <h2 data-i18n="privacy.heading">Privacy</h2>
       <ul class="plain-list">
         <li data-i18n="privacy.cookies">This site sets no cookies of its own and uses no trackers or analytics.</li>

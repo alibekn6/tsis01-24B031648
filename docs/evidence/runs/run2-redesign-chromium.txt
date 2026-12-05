@@ -1,0 +1,29 @@
+ID     AC             Category        Result  Actual
+T-01   AC-13          content         PASS    charset, viewport, title, 3 buttons, menu, 0 img with alt, 8 sections in order
+T-02   AC-13          content         PASS    charset, viewport, title 'Page not found — Anuarbek Alibek', 3 buttons, 0 img with alt
+T-03   AC-01,AC-02    language        PASS    KK, RU, EN: html lang, title, description and samples change
+T-04   AC-01,AC-02    language        PASS    no English fallback text visible in kk or ru
+T-05   AC-03          language        PASS    RU survives reload and a new tab; EN chosen after ?lang=kk survives reload
+T-06   AC-03,AC-15    language        PASS    ?lang= > stored > browser language > en (6 cases)
+T-07   AC-15          language        PASS    unknown value and blocked localStorage fall back to browser language or en; buttons work
+T-08   AC-04          navigation      FAIL    major, year of study and previous school are still TODO
+T-09   AC-05          content         PASS    6 subjects with name and one-sentence description in kk, ru, en, nothing extra
+T-10   AC-06          links           PASS    8 https links with target=_blank and noopener noreferrer; external requests not run (use --external)
+T-11   AC-14          links           PASS    all anchors have targets; 1 internal links answer < 400
+T-12   AC-07          forms           PASS    4 invalid cases x 3 languages: visible error next to the wrong field, aria-invalid, nothing sent
+T-13   AC-07          forms           PASS    errors re-render in kk, ru, en when the language changes; fixing a field clears its error
+T-14   AC-08          forms           PASS    mailto: URL with encoded Kazakh letters and &, note shown in kk, address shown
+T-15   AC-09          responsive      PASS    no horizontal scroll and visible KK/RU/EN buttons at 320, 375, 768 px in 3 languages
+T-16   AC-09          responsive      PASS    menu button opens/closes section links; Escape and link click close it; 768 px shows links
+T-17   AC-10          accessibility   PASS    first Tab focuses the visible skip link; Enter moves focus to main
+T-18   AC-10          accessibility   PASS    all 28 links, buttons and fields show a focus outline
+T-19   AC-11          content         PASS    privacy text covers localStorage, own cookies, trackers, host cookie, omitted details in 3 languages
+T-20   AC-12          error-handling  PASS    custom 404 in ru with a link to /; local server does not map 404: loaded /404.html directly; CHECK THE SERVER MAPPING ON THE HOSTED SITE
+T-21   AC-14          security        PASS    no http:// in src, href, CSS url() or scripts (6 files scanned)
+T-22   AC-14          deployed        PASS    no console errors, failed requests, error responses or http:// requests on index and 404
+T-23   AC-14          deployed        PASS    n/a: BASE_URL is not https; run against the hosted address to test the redirect
+T-24   -              content         PASS    90 keys identical in kk, ru, en; all 84 keys used in HTML exist
+T-25   -              content         FAIL    TODO left in education; TODO left in activities; TODO left in plans; TODO left in contact; placeholder recipient 'TODO-public-email@example.com' in ap
+T-26   AC-01,AC-09    compatibility   PASS    language switching and 375 px layout OK in: chromium
+
+26 checks, 24 passed, 2 failed: T-08, T-25 (browsers: chromium, base: http://localhost:8080/)

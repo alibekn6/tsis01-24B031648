@@ -23,7 +23,7 @@ Every text item exists in all three languages in `src/assets/i18n.js` (same key 
 | C-13 | Contact: GitHub profile link and a contact form that opens the visitor's mail client; public email address TODO | contact | yes | yes | yes | Student | Student |
 | C-14 | Privacy statement | privacy | yes | yes | yes | Written for this site | Student |
 | C-15 | Navigation labels, buttons, form labels, validation messages, page titles, meta descriptions, 404 text | all | yes | yes | yes | Written for this site | Student |
-| C-16 | Portrait photo: none; a monogram "AA" made in CSS is used instead | intro | alt text in 3 languages | | | Own CSS | Student |
+| C-16 | Portrait photo: none; a monogram "AA" made in CSS is used instead | intro | label in 3 languages | | | Own CSS | Student |
 | C-17 | Icons: none from icon packs; simple inline SVG drawn for this site | all | aria-hidden | | | Own SVG | Student |
 | C-18 | Fonts: system font stack, no web fonts downloaded | all | - | - | - | Operating system fonts | - |
 
@@ -57,7 +57,7 @@ The site mentions no other person by name and shows no photograph of anyone, so 
 | Risk | What could go wrong | Control |
 | --- | --- | --- |
 | Oversharing | The public site and the public repository together reveal more than intended (address, phone, schedule, ID numbers) | Classification table above; grep of `src/` for digits that look like phone numbers or IDs before each release; commit history checked before making the repository public |
-| Copyright | Copying a template, photo, icon set or text from another site or person | Own CSS and SVG, system fonts, no stock photos; every reused item would be listed in LICENSES.md; the design references (karpathy.ai, mihaileric.com, lexfridman.com) were studied for structure only, nothing was copied |
+| Copyright | Copying a template, photo, icon set or text from another site or person | Own CSS and SVG, system fonts, no stock photos; every reused item would be listed in LICENSES.md; the design references (karpathy.ai, mihaileric.com, lexfridman.com, and linear.app for the visual style) were studied for structure and style only, nothing was copied |
 | False claims | AI-generated text invents achievements, skills, grades or "years of experience" | Every sentence is checked against this inventory; AGENTS.md forbids inventing facts; the agentic review (docs/05) is asked to look for unsupported claims |
 | Bias in generated text | AI text uses inflated self-praise, stereotypes or reads unnaturally in Kazakh or Russian (machine-translation tone, wrong gender agreement) | The student rewrites the intro in their own words and reviews all Kazakh and Russian strings; neutral, factual tone |
 | Account security | Someone takes over the hosting, GitHub or email account and defaces the site | Unique passwords, two-factor authentication on GitHub and email, FTP password not stored in the repository, HTTPS only, source backed up in GitHub |
