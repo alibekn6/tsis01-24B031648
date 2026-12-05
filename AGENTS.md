@@ -34,6 +34,8 @@ Deploy: upload the contents of `src/` (not the folder itself) to `htdocs/` throu
 - Switching language sets `<html lang>`, `document.title` and the meta description, and stores the code in `localStorage` key `lang`.
 - Never insert user input or dictionary text with `innerHTML`; use `textContent`.
 - All URLs are relative or `https://`. External links use `target="_blank" rel="noopener noreferrer"`.
+- File names are lowercase. `404.html` uses root-relative paths (`/assets/...`). CSS and JS links carry `?v=<release>`.
+- The KK / RU / EN buttons stay visible in the header at every screen width; only the section links go into the mobile menu.
 - CSS: custom properties in `:root`, mobile-first, breakpoints at 720 px and 1024 px, no fixed widths over 100%.
 - Images need `alt` text in all three languages (`data-i18n-attr="alt:..."`).
 - Terminology: KBTU = ҚБТУ (kk) = КБТУ (ru); "Kazakh-British Technical University" = "Қазақстан-Британ техникалық университеті" = "Казахстанско-Британский технический университет".
@@ -42,11 +44,11 @@ Deploy: upload the contents of `src/` (not the folder itself) to `htdocs/` throu
 
 ## Acceptance criteria
 
-The site is acceptable when all of AC-01 ... AC-12 in `docs/requirements.csv` pass, and in particular:
+The site is acceptable when all of AC-01 ... AC-15 in `docs/requirements.csv` pass, and in particular:
 
 1. The three language buttons work on every main page, and `<html lang>` follows them.
 2. All eight `data-section` blocks exist and have text in all three languages.
-3. No horizontal scrolling at 375 px; the menu button opens navigation with the language buttons.
+3. No horizontal scrolling at 375 px; the language buttons stay visible and the menu button opens the section links.
 4. Every image has alt text; every page has `<meta charset="utf-8">`, a viewport meta tag and a meaningful title.
 5. No broken links, no missing files, no `http://` assets.
 6. `tests/check_site.py` reports no failures.

@@ -6,6 +6,7 @@
     <rect x="20" y="20" width="375" height="700" rx="18"/>
     <rect x="20" y="40" width="375" height="50"/>
     <rect x="335" y="52" width="44" height="28"/>
+    <rect x="186" y="52" width="40" height="28"/><rect x="230" y="52" width="40" height="28"/><rect x="274" y="52" width="40" height="28"/>
     <rect x="137" y="110" width="140" height="140" rx="70"/>
     <line x1="60" y1="275" x2="355" y2="275"/><line x1="90" y1="300" x2="325" y2="300"/>
     <rect x="40" y="320" width="335" height="70"/>
@@ -16,21 +17,20 @@
     <rect x="425" y="20" width="375" height="700" rx="18"/>
     <rect x="425" y="40" width="375" height="50"/>
     <rect x="740" y="52" width="44" height="28"/>
-    <rect x="425" y="90" width="375" height="380"/>
-    <rect x="455" y="400" width="90" height="40"/><rect x="567" y="400" width="90" height="40"/><rect x="679" y="400" width="90" height="40"/>
+    <rect x="591" y="52" width="40" height="28"/><rect x="635" y="52" width="40" height="28"/><rect x="679" y="52" width="40" height="28"/>
+    <rect x="425" y="90" width="375" height="290"/>
   </g>
   <g fill="#333">
-    <text x="36" y="70">Name</text><text x="342" y="71" font-size="11">Menu</text>
+    <text x="36" y="70">Name</text><text x="196" y="71" font-size="11">KK</text><text x="240" y="71" font-size="11">RU</text><text x="284" y="71" font-size="11">EN</text><text x="342" y="71" font-size="11">Menu</text>
     <text x="170" y="185">Monogram</text>
     <text x="50" y="345">Intro text, full width</text>
     <text x="50" y="430">Education</text>
     <text x="50" y="515">Subject card (1 column)</text><text x="50" y="585">Subject card</text>
     <text x="50" y="655">... projects, plans, contact, privacy</text>
-    <text x="441" y="70">Name</text><text x="749" y="71" font-size="11">Close</text>
+    <text x="441" y="70">Name</text><text x="601" y="71" font-size="11">KK</text><text x="645" y="71" font-size="11">RU</text><text x="689" y="71" font-size="11">EN</text><text x="749" y="71" font-size="11">Close</text>
     <text x="455" y="130">Intro</text><text x="455" y="160">Education</text><text x="455" y="190">Subjects</text>
     <text x="455" y="220">Activities</text><text x="455" y="250">Projects</text><text x="455" y="280">Plans</text>
     <text x="455" y="310">Contact</text><text x="455" y="340">Privacy</text>
-    <text x="488" y="425">KK</text><text x="600" y="425">RU</text><text x="712" y="425">EN</text>
-    <text x="20" y="745" font-size="12">Mobile &lt; 720 px: one column, menu button (data-testid=menu) opens links and the three language buttons; no horizontal scroll at 375 px</text>
+    <text x="20" y="745" font-size="12">Mobile &lt; 720 px: one column, KK/RU/EN always in the header, menu button (data-testid=menu) opens the section links; no horizontal scroll at 375 px</text>
   </g>
 </svg>

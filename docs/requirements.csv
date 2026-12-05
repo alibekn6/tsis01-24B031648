@@ -1,42 +1,47 @@
 id,type,parent,text,priority,iteration
-FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English on every main page; the choice changes all visible text, the page title, meta description and <html lang>",high,1
+FR-01,FR,,"Visitor can switch the language between Kazakh, Russian and English on every main page; the choice changes all visible text, the page title, meta description and <html lang>, and is remembered; the first visit uses ?lang=, then the saved choice, then the browser language, otherwise English",high,1
 FR-02,FR,,"Home page shows a short introduction: name, role (KBTU student) and one-paragraph summary",high,1
 FR-03,FR,,"Education section shows KBTU, the major, year of study and the previous high school",high,1
 FR-04,FR,,"Subjects section lists completed subjects, each with an accurate one-sentence description",high,1
-FR-05,FR,,"Activities section lists hobbies, achievements and extracurricular activities",medium,2
-FR-06,FR,,"Projects section lists selected projects with a short description and a link to the public repository",high,2
-FR-07,FR,,"Plans section describes future study and career plans",medium,2
-FR-08,FR,,"Contact section gives professional links and a contact form that validates input in the current language without exposing a phone number or address",high,2
+FR-05,FR,,"Activities section lists hobbies, achievements and extracurricular activities",high,2
+FR-06,FR,,Projects section lists selected projects with a short description and a link to the public repository,high,2
+FR-07,FR,,Plans section describes future study and career plans,high,2
+FR-08,FR,,Contact section gives professional links and a contact form that validates input in the current language without exposing a phone number or address,high,2
 FR-09,FR,,"Privacy section states what the site stores, what it does not collect and what was intentionally omitted",high,2
-FR-10,FR,,"Header navigation links to every section; on narrow screens it collapses into a menu button",high,1
-FR-11,FR,,"A 404 page in the current language leads the visitor back to the home page",low,2
-NFR-01,NFR,,"Responsiveness: layouts work from 320 px to 1920 px wide; a 375 px screen has no horizontal scrolling",high,1
-NFR-02,NFR,,"Usability: the language buttons are visible (or one tap away in the mobile menu) on every main page and switching takes one click",high,1
+FR-10,FR,,Header navigation links to every section; on narrow screens it collapses into a menu button,high,1
+FR-11,FR,,A 404 page in the current language leads the visitor back to the home page,low,2
+FR-12,FR,,"Every page carries the grader markers and metadata: data-testid lang-kk / lang-ru / lang-en (and menu on mobile), data-section blocks, meta charset utf-8, viewport meta and a meaningful title in the current language",high,1
+NFR-01,NFR,,Responsiveness: layouts work from 320 px to 1920 px wide; a 375 px screen has no horizontal scrolling,high,1
+NFR-02,NFR,,"Usability: the KK / RU / EN buttons are always visible in the header on every main page, also on mobile, the current language is marked, and switching takes one click",high,1
 NFR-03,NFR,,"Accessibility: WCAG 2.1 AA basics: alt text on every image, text contrast at least 4.5:1, keyboard navigation with visible focus, skip link, labelled form fields",high,1
-NFR-04,NFR,,"Privacy: no phone number, home address, grades, documents or private photos; no trackers, cookies or analytics; only the language choice is stored in localStorage",high,1
-NFR-05,NFR,,"Security: every page, asset and link uses HTTPS; no secrets in the repository; external links use rel=noopener; form input is validated and never inserted as HTML",high,2
-NFR-06,NFR,,"Performance: total page weight under 300 KB without photos, no framework or build step, first content visible in under 2 s on a 4G connection",medium,2
-NFR-07,NFR,,"Maintainability: content for the three languages lives in one file (src/assets/i18n.js) separate from HTML and CSS; README.md and AGENTS.md describe structure and rules",medium,1
-NFR-08,NFR,,"Compatibility and encoding: UTF-8 everywhere; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly in current Chrome, Firefox and Safari (desktop and iOS)",high,1
-US-01,US,FR-01,"As a Kazakh-speaking visitor I want to read the whole site in Kazakh so that I understand it in my native language",high,1
-US-02,US,FR-01,"As a returning visitor I want the site to remember my language so that I do not have to switch it again",medium,1
-US-03,US,FR-03,"As a teacher I want to find the student's education quickly so that I can check the required content",high,1
-US-04,US,FR-04,"As a classmate I want to see which subjects were completed and what they covered so that I can compare learning paths",medium,1
-US-05,US,FR-06,"As a recruiter I want to open the student's projects so that I can judge practical skills",high,2
-US-06,US,FR-08,"As a visitor I want to contact the student through a form so that I do not need a phone number or home address",high,2
-US-07,US,NFR-01,"As a mobile visitor I want to read and navigate the site on a 375 px phone screen so that I do not have to zoom or scroll sideways",high,1
-US-08,US,NFR-03,"As a keyboard user I want to reach every link and button with Tab so that I can use the site without a mouse",medium,2
-US-09,US,FR-09,"As a privacy-minded visitor I want to read what the site stores about me so that I can trust it",medium,2
-US-10,US,FR-11,"As a visitor who followed a broken link I want a helpful page in my language so that I can get back to the site",low,2
-AC-01,AC,US-01,"Given any main page, When I press the KK button, Then all navigation, headings, body text, buttons and the page title are in Kazakh and <html lang> is kk",high,1
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, documents or private photos; the site itself sets no cookies and uses no trackers or analytics; only the language choice is stored in localStorage (the host's own anti-bot cookie is disclosed in the privacy statement)",high,1
+NFR-05,NFR,,"Security: every page, asset and link uses HTTPS; no secrets in the repository; external links use rel=""noopener noreferrer""; form input is validated and never inserted as HTML",high,2
+NFR-06,NFR,,"Performance: total page weight under 300 KB without photos, no framework or build step, Lighthouse mobile performance score at least 90 (simulated slow 4G)",medium,2
+NFR-07,NFR,,Maintainability: content for the three languages lives in one file (src/assets/i18n.js) separate from HTML and CSS; README.md and AGENTS.md describe structure and rules,medium,1
+NFR-08,NFR,,"Compatibility and encoding: UTF-8 everywhere; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly in the latest stable Chrome, Firefox and Safari on desktop and in Safari on iOS",high,1
+US-01,US,FR-01,As a Kazakh-speaking visitor I want to read the whole site in Kazakh so that I understand it in my native language,high,1
+US-02,US,FR-01,As a returning visitor I want the site to remember my language so that I do not have to switch it again,medium,1
+US-03,US,FR-03,As a teacher I want to find the student's education quickly so that I can check the required content,high,1
+US-04,US,FR-04,As a classmate I want to see which subjects were completed and what they covered so that I can compare learning paths,medium,1
+US-05,US,FR-06,As a recruiter I want to open the student's projects so that I can judge practical skills,high,2
+US-06,US,FR-08,As a visitor I want to contact the student through a form so that I do not need a phone number or home address,high,2
+US-07,US,NFR-01,As a mobile visitor I want to read and navigate the site on a 375 px phone screen so that I do not have to zoom or scroll sideways,high,1
+US-08,US,NFR-03,As a keyboard user I want to reach every link and button with Tab so that I can use the site without a mouse,high,2
+US-09,US,FR-09,As a privacy-minded visitor I want to read what the site stores about me so that I can trust it,high,2
+US-10,US,FR-11,As a visitor who followed a broken link I want a helpful page in my language so that I can get back to the site,low,2
+US-11,US,FR-12,As a teacher running the automated checker I want every page to follow the marker and HTTPS rules so that the site can be graded without manual fixes,high,1
+AC-01,AC,US-01,"Given any main page, When I press the KK button, Then all navigation, headings, body text, buttons, the page title and the meta description are in Kazakh and <html lang> is kk (proper names such as KBTU, GitHub, Python stay as they are)",high,1
 AC-02,AC,US-01,"Given the site in Kazakh, When I press RU and then EN, Then the text, title and <html lang> change to ru and en without reloading and no text stays in the previous language",high,1
 AC-03,AC,US-02,"Given I selected RU, When I reload the page or open it again, Then the site opens in Russian",medium,1
-AC-04,AC,US-03,"Given the home page, When I click Education in the navigation, Then the page moves to the Education section, which names KBTU, the major and the previous school",high,1
-AC-05,AC,US-04,"Given the Subjects section, When I read it in any language, Then every subject has a name and a one-sentence description in that language",medium,1
+AC-04,AC,US-03,"Given the home page, When I click Education in the navigation, Then the Education heading is in the viewport and the section names KBTU, the major, the year of study and the previous school",high,1
+AC-05,AC,US-04,"Given the Subjects section, When I read it in any language, Then every subject from inventory item C-07 is listed with a name and a one-sentence description in that language, and no other subject appears",medium,1
 AC-06,AC,US-05,"Given the Projects section, When I click a project link, Then the public repository opens over HTTPS in a new tab",high,2
-AC-07,AC,US-06,"Given the contact form, When I submit it with an empty name or an invalid email, Then an error message in the current language appears next to the field and nothing is sent",high,2
-AC-08,AC,US-06,"Given the contact form with valid input, When I submit it, Then a confirmation in the current language appears and my mail client opens with the message prefilled",medium,2
-AC-09,AC,US-07,"Given a 375 px wide screen, When I open any page, Then there is no horizontal scrolling and the menu button opens the navigation with the language buttons",high,1
-AC-10,AC,US-08,"Given the home page and only a keyboard, When I press Tab from the top, Then a skip link comes first and every link and button shows a visible focus outline",medium,2
-AC-11,AC,US-09,"Given the Privacy section, When I read it in any language, Then it says that only the language choice is stored, that there are no cookies or trackers, and which details were omitted",medium,2
+AC-07,AC,US-06,"Given the contact form, When I submit it with an empty name, an invalid email or an empty message, Then an error message in the current language appears next to each wrong field and nothing is sent",high,2
+AC-08,AC,US-06,"Given the contact form with valid input, When I submit it, Then a mailto: link with the encoded name, email and message is opened and a note in the current language says that a draft was prepared in my mail client, with the address shown as a fallback",medium,2
+AC-09,AC,US-07,"Given a 320, 375 or 768 px wide screen, When I open any page, Then there is no horizontal scrolling, the KK / RU / EN buttons are visible and the menu button opens the section links",high,1
+AC-10,AC,US-08,"Given the home page and only a keyboard, When I press Tab from the top, Then a skip link comes first and every link and button shows a visible focus outline",high,2
+AC-11,AC,US-09,"Given the Privacy section, When I read it in any language, Then it says that the site stores only the language choice, sets no cookies of its own, uses no trackers, mentions the host's anti-bot cookie and lists the omitted details",high,2
 AC-12,AC,US-10,"Given a page that does not exist on the hosted site, When I open it, Then a 404 page in my chosen language links back to the home page",low,2
+AC-13,AC,US-11,"Given index.html and 404.html, When the checker loads them, Then each has meta charset utf-8, a viewport meta, a non-empty title, the three language buttons, alt text on every image, and index.html has all eight data-section blocks",high,1
+AC-14,AC,US-11,"Given the hosted site, When I open it with http:// and follow every link, Then I am redirected to https://, no link returns an error and no asset is loaded over http://",high,2
+AC-15,AC,US-02,"Given localStorage is blocked or holds an unknown value, When I open the page, Then it opens in the browser language or English and the language buttons still work",medium,1

@@ -58,7 +58,7 @@ The site mentions no other person by name and shows no photograph of anyone, so 
 | --- | --- | --- |
 | Oversharing | The public site and the public repository together reveal more than intended (address, phone, schedule, ID numbers) | Classification table above; grep of `src/` for digits that look like phone numbers or IDs before each release; commit history checked before making the repository public |
 | Copyright | Copying a template, photo, icon set or text from another site or person | Own CSS and SVG, system fonts, no stock photos; every reused item would be listed in LICENSES.md; the design references (karpathy.ai, mihaileric.com, lexfridman.com) were studied for structure only, nothing was copied |
-| False claims | AI-generated text invents achievements, skills, grades or "years of experience" | Every sentence is checked against this inventory; AGENTS.md forbids inventing facts; the review in docs/05 looked for unsupported claims |
+| False claims | AI-generated text invents achievements, skills, grades or "years of experience" | Every sentence is checked against this inventory; AGENTS.md forbids inventing facts; the agentic review (docs/05) is asked to look for unsupported claims |
 | Bias in generated text | AI text uses inflated self-praise, stereotypes or reads unnaturally in Kazakh or Russian (machine-translation tone, wrong gender agreement) | The student rewrites the intro in their own words and reviews all Kazakh and Russian strings; neutral, factual tone |
 | Account security | Someone takes over the hosting, GitHub or email account and defaces the site | Unique passwords, two-factor authentication on GitHub and email, FTP password not stored in the repository, HTTPS only, source backed up in GitHub |
 
@@ -67,7 +67,7 @@ The site mentions no other person by name and shows no photograph of anyone, so 
 The Contact section offers:
 
 1. A link to the public GitHub profile (https://github.com/alibekn6).
-2. A contact form (name, email, message) validated in the current language. On submit it opens the visitor's own mail client with the message prefilled; nothing is stored on the server, so no visitor data is kept.
+2. A contact form (name, email, message) validated in the current language. On submit it opens the visitor's own mail client with the message prefilled; nothing is stored on the server, so no visitor data is kept. The site sets no cookies of its own; the privacy statement mentions that InfinityFree itself sets an anti-bot cookie.
 3. Public email address: TODO (the student decides which address, if any, may be shown; the private mailbox is not published).
 
 No phone number, messenger number or address is given.

@@ -1,6 +1,6 @@
 # Requirements baseline
 
-Task T1. Written before any code was generated. The full list with stable IDs is in [requirements.csv](requirements.csv): 11 FR, 8 NFR, 10 US and 12 AC, split into two iterations.
+Task T1. Written before any code was generated. The full list with stable IDs is in [requirements.csv](requirements.csv): 12 FR, 8 NFR, 11 US and 15 AC, split into two iterations. The first draft (11 FR, 10 US, 12 AC) was reviewed in AI exchange 01 ([ai/exchange-01.md](../ai/exchange-01.md)); FR-12, US-11, AC-13, AC-14 and AC-15 and several rewordings came from that review.
 
 ## Target audience
 
@@ -34,7 +34,7 @@ In scope:
 
 - Free tools only: InfinityFree hosting and subdomain, no paid domain, no paid AI subscription.
 - AI coding assistant: Claude Code (Anthropic), used inside its included plan limits.
-- InfinityFree serves static files and PHP from `htdocs`, has no shell or build step, and blocks outgoing mail from PHP on free accounts, so the site must work as uploaded files with no server-side mail.
+- InfinityFree serves static files and PHP from `htdocs`, has no shell or build step, severely restricts PHP `mail()` on free accounts and offers no SMTP service, and runs a mandatory JavaScript/cookie anti-bot check; the site must work as uploaded files with no server-side mail.
 - Deadline: 6 December 2026, 23:59 (UTC+5).
 - Public repository: no secrets, no private data, including in commit history.
 - Automated grading script: `data-testid="lang-kk|lang-ru|lang-en"`, `data-testid="menu"`, `data-section` markers, `<html lang>` switching, UTF-8, viewport meta, meaningful titles, alt text, no horizontal scroll at 375 px.
@@ -50,6 +50,9 @@ In scope:
 | RK-05 | Free AI plan limits run out before the deadline | Medium | Medium | Prompts carry full context (requirements, repo map) so that each exchange produces usable output |
 | RK-06 | Layout breaks on small screens or with long Kazakh words | Medium | Medium | Test at 320 / 375 / 768 / 1280 px in every language; `overflow-wrap: anywhere` on long words |
 | RK-07 | Contact form used for spam | Low | Low | No server storage; the form only opens the visitor's own mail client |
+| RK-08 | InfinityFree free hosting answers the first request with a JavaScript anti-bot check that sets its own cookie; this can confuse link checkers and contradicts a "no cookies" claim | High | Medium | Privacy statement separates the site (no cookies) from the host (anti-bot cookie); hosted tests run in a real browser |
+| RK-09 | Account, subdomain or free SSL certificate setup takes hours close to the deadline | Medium | High | Create the account and request the certificate as early as possible; keep the site fully testable locally |
+| RK-10 | Facts still marked TODO block the content | High | High | Placeholders are visible TODO markers and are listed in docs/02; release only after all are resolved |
 
 ## Exclusions
 
@@ -65,15 +68,15 @@ Priorities use MoSCoW-style levels from requirements.csv (high = must, medium = 
 
 | Rank | Item | Requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Page skeleton with semantic sections and data-section markers | FR-02, FR-03, FR-04, FR-10 | high | 1 | planned |
+| 1 | Page skeleton with semantic sections, data-section markers and metadata | FR-02, FR-03, FR-04, FR-10, FR-12 | high | 1 | planned |
 | 2 | Language switcher, dictionary file, html lang, localStorage | FR-01, NFR-02, NFR-07, NFR-08 | high | 1 | planned |
 | 3 | Responsive layout and mobile menu | FR-10, NFR-01 | high | 1 | planned |
 | 4 | Accessibility basics: skip link, focus, alt text, contrast | NFR-03 | high | 1 | planned |
-| 5 | Projects with public links | FR-06, NFR-05 | high | 2 | planned |
+| 5 | Projects with public links (own public repositories only) | FR-06, NFR-05 | high | 2 | planned |
 | 6 | Contact form with validation in three languages | FR-08 | high | 2 | planned |
-| 7 | Activities, plans and privacy sections | FR-05, FR-07, FR-09, NFR-04 | medium | 2 | planned |
+| 7 | Activities, plans and privacy sections | FR-05, FR-07, FR-09, NFR-04 | high | 2 | planned |
 | 8 | 404 page | FR-11 | low | 2 | planned |
-| 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06 | medium | 2 | planned |
+| 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06, AC-14 | high | 2 | planned |
 | 10 | Deployment to InfinityFree and hosted tests | Task T8 | high | 2 | planned |
 
 **Iteration 1 (5 December 2026):** structure, language switching, responsive layout and accessibility basics. Goal: a local version that passes the automated marker checks.

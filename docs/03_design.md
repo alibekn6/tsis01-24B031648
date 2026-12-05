@@ -6,7 +6,7 @@ Task T3. Editable sources are in [diagrams/](diagrams/): Mermaid (`.mmd`) for th
 
 - Sitemap: [diagrams/sitemap.mmd](diagrams/sitemap.mmd). One main page (`index.html`) with eight anchored sections in a fixed order, plus `404.html`. The language selector is on both pages.
 - Desktop wireframe: [diagrams/wireframe-desktop.svg](diagrams/wireframe-desktop.svg). Sticky header with name, section anchors and KK / RU / EN buttons; one centred content column (max 880 px); subject and project cards in 2-3 columns.
-- Mobile wireframe: [diagrams/wireframe-mobile.svg](diagrams/wireframe-mobile.svg). Header with name and a menu button (`data-testid="menu"`); the opened menu holds the section links and the three language buttons; cards in one column.
+- Mobile wireframe: [diagrams/wireframe-mobile.svg](diagrams/wireframe-mobile.svg). Header with name, the three language buttons (always visible, one tap) and a menu button (`data-testid="menu"`); the opened menu holds the section links; cards in one column.
 
 ## UML diagrams
 
@@ -27,14 +27,16 @@ A static site with no server-side code, so it runs unchanged on InfinityFree, on
 | `assets/i18n.js` | Content: `window.I18N = { kk: {...}, ru: {...}, en: {...} }` with identical keys, including page titles, meta descriptions, alt texts and validation messages |
 | `assets/app.js` | Behaviour in three small parts: language switcher, mobile menu, contact form validation |
 | `assets/style.css` | Presentation: CSS custom properties, mobile-first layout, breakpoints 720 px and 1024 px, `prefers-reduced-motion` support |
-| `.htaccess` | Redirect HTTP to HTTPS, `ErrorDocument 404`, basic security headers |
+| `.htaccess` | Redirect HTTP to HTTPS, `ErrorDocument 404 /404.html`, basic security headers |
+
+All file names are lowercase (the host is case-sensitive), `404.html` uses root-relative asset paths (`/assets/...`) so it works for nested missing URLs, and CSS/JS links carry a version query (`?v=1`) so that visitors do not keep an old cached copy after an upload.
 
 Content (i18n.js), structure (HTML) and presentation (CSS) are separate files, so a text change never touches layout code.
 
 ## Navigation
 
 - Header links jump to the section anchors (`#education`, `#subjects`, ...) and stay visible (sticky header) on desktop.
-- Below 720 px the links and language buttons move into a menu opened by the menu button (`aria-expanded`, `aria-controls`); it closes after a link is chosen or Escape is pressed.
+- Below 720 px the section links move into a menu opened by the menu button (`aria-expanded`, `aria-controls`); it closes after a link is chosen or Escape is pressed. The KK / RU / EN buttons stay in the header at every width (change after AI exchange 01: one click on every screen).
 - A skip link ("Skip to content") is the first focusable element.
 - The current language button has `aria-pressed="true"`, so the visitor always sees where they are.
 - 404 page: header, message, link back to `/`.
@@ -50,7 +52,7 @@ Sequence: [diagrams/sequence-language.mmd](diagrams/sequence-language.mmd).
 
 ## Storage
 
-- No database, no server-side storage, no cookies.
+- No database, no server-side storage, and the site sets no cookies (InfinityFree's own anti-bot cookie is outside the site's code and is disclosed in the privacy statement).
 - `localStorage` key `lang` holds only `kk`, `ru` or `en`. Any other value is ignored.
 - Contact form data stays in the visitor's browser and goes only into the `mailto:` link the visitor sends from their own mail client.
 - Source of truth for the code: the Git repository on GitHub; the hosted copy can always be restored from tag `v1.0`.
