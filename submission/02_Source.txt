@@ -1,2 +1,4 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/alibekn6/tsis01-24B031648
+Vibe platform project: https://github.com/alibekn6/tsis01-24B031648
+Vibe platform: Claude Code (Anthropic), a command-line AI coding agent that works directly in the Git repository above, so the repository is the project; the exact prompts, complete responses and raw logs are in ai/ and docs/evidence/ai-raw/
+Release tag: v1.0

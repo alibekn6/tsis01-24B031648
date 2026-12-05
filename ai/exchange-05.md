@@ -140,4 +140,5 @@ Commit "Fix header overflow with enlarged text (D-03), menu height (D-04) and to
 - tests/check_site.py in three browsers after the changes: docs/evidence/runs/run5-after-d03-d04-three-browsers.txt (25 of 27 pass; T-08 and T-25 are the open content TODOs).
 - T-27 run against the old CSS (git stash) to prove that the check really detects the defect: FAIL with scrollWidth 358.
 - Screenshots docs/evidence/defects/d03-before-320px-200pct.png, d03-after-320px-200pct.png, d04-after-menu-200pct.png.
-- WCAG 2.1 SC 1.4.4 Resize text and SC 1.4.10 Reflow (https://www.w3.org/TR/WCAG21/) for the expected behaviour; CSS Grid `minmax(0, 1fr)` and `overflow-wrap` on MDN (https://developer.mozilla.org/en-US/docs/Web/CSS/overflow-wrap) for the root cause.
+- WCAG 2.1 SC 1.4.4 Resize text and SC 1.4.10 Reflow (https://www.w3.org/TR/WCAG21/) for the expected behaviour.
+- The root cause was checked by arithmetic against the browser: the agent's 24 + 334 = 358 px equals the measured scrollWidth, and the name column measured about one character wide.

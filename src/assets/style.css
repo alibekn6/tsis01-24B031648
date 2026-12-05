@@ -27,6 +27,12 @@
   --sans: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
+  --label-font: 0.75rem/1.6 var(--mono); /* small monospace labels */
+
+  --radius-small: 6px;  /* items inside a control or menu */
+  --radius: 8px;        /* controls and small boxes */
+  --radius-large: 12px; /* panels and cards */
+
   --column: 60rem;
   --header-height: 3.5rem;
   --header-offset: 3.5625rem; /* header height plus its border */
@@ -132,7 +138,7 @@ main:focus:not(:focus-visible) {
   padding: 0.5rem 0.75rem;
   background: var(--surface-raised);
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius);
   transform: translateY(-300%);
 }
 
@@ -195,7 +201,7 @@ main:focus:not(:focus-visible) {
   padding: 2px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .lang-switch button {
@@ -205,7 +211,7 @@ main:focus:not(:focus-visible) {
   background: transparent;
   color: var(--text-secondary);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   font: 500 0.75rem var(--sans);
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -243,7 +249,7 @@ main:focus:not(:focus-visible) {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
@@ -290,7 +296,7 @@ main:focus:not(:focus-visible) {
 .section-nav a {
   display: inline-block;
   padding: 0.25rem 0.5rem;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   color: var(--text-secondary);
   text-decoration: none;
 }
@@ -378,7 +384,7 @@ main {
   display: flex;
   gap: 0.75rem;
   margin: 0 0 0.5rem;
-  font: 0.75rem/1.6 var(--mono);
+  font: var(--label-font);
   letter-spacing: 0.04em;
 }
 
@@ -403,7 +409,7 @@ main {
   margin-bottom: 1.5rem;
   background: linear-gradient(145deg, rgba(130, 143, 255, 0.2), rgba(255, 255, 255, 0.02));
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-large);
   color: var(--text);
   font-size: 1.125rem;
   font-weight: 600;
@@ -454,7 +460,7 @@ main {
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius);
   font: 500 0.9375rem/1.4 var(--sans);
   text-align: center;
   text-decoration: none;
@@ -494,7 +500,7 @@ main {
   margin: 0;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-large);
 }
 
 .facts div {
@@ -510,7 +516,7 @@ main {
 
 .facts dt {
   color: var(--text-secondary);
-  font: 0.75rem/1.6 var(--mono);
+  font: var(--label-font);
 }
 
 .facts dd {
@@ -555,7 +561,7 @@ main {
   padding: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-large);
 }
 
 .card:hover {
@@ -613,7 +619,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--text-secondary);
-  font: 0.75rem/1.6 var(--mono);
+  font: var(--label-font);
 }
 
 .repo-links {
@@ -633,7 +639,7 @@ main {
   padding: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-large);
   color: var(--text-secondary);
   font-size: 0.9375rem;
   list-style: none;
@@ -687,7 +693,7 @@ main {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius);
   font: 1rem/1.5 var(--sans);
 }
 
@@ -728,7 +734,7 @@ main {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--accent);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 /* ---------- Footer and 404 ---------- */
@@ -763,7 +769,7 @@ main {
 .code {
   margin-bottom: 0.75rem;
   color: var(--link);
-  font: 0.75rem/1.6 var(--mono);
+  font: var(--label-font);
   letter-spacing: 0.08em;
 }
 

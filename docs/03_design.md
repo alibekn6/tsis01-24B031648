@@ -25,7 +25,7 @@ A static site with no server-side code, so it runs unchanged on InfinityFree, on
 | `index.html` | Semantic structure: `header` (name, `nav`, language buttons, menu button), `main` with eight `section` elements (`data-section` = intro, education, subjects, activities, projects, plans, contact, privacy), `footer`. Every text node has a `data-i18n` key; the English text inside is the fallback when JavaScript is off |
 | `404.html` | Same header and footer, a short message and a link home |
 | `assets/i18n.js` | Content: `window.I18N = { kk: {...}, ru: {...}, en: {...} }` with identical keys, including page titles, meta descriptions, alt texts and validation messages |
-| `assets/app.js` | Behaviour in three small parts: language switcher, mobile menu, contact form validation |
+| `assets/app.js` | Behaviour in named parts inside one file: `CONFIG` (recipient, languages, storage key), `languageSwitcher` (owns the current language, notifies listeners with `onChange`), `initMobileMenu`, `initContactForm` (validation and mailto: draft; re-renders on language change), `initSectionReveal` (fade-in on scroll) and `initHeaderOffset` (keeps the CSS variable `--header-offset` equal to the real header height) |
 | `assets/style.css` | Presentation: CSS custom properties (colours, fonts, spacing), mobile-first layout, breakpoints 720 px and 1024 px, `prefers-reduced-motion`, print and forced-colours rules |
 | `.htaccess` | Redirect HTTP to HTTPS, `ErrorDocument 404 /404.html`, basic security headers |
 
