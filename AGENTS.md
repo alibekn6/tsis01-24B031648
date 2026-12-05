@@ -37,6 +37,7 @@ Deploy: upload the contents of `src/` (not the folder itself) to `htdocs/` throu
 - File names are lowercase. `404.html` uses root-relative paths (`/assets/...`). CSS and JS links carry `?v=<release>`.
 - The KK / RU / EN buttons stay visible in the header at every screen width; only the section links go into the mobile menu.
 - CSS: custom properties in `:root`, mobile-first, breakpoints at 720 px and 1024 px, no fixed widths over 100%.
+- Proper names that are the same in every language (repository names, technology tags such as Python, the monogram "AA") may stay without a `data-i18n` key.
 - Images need `alt` text in all three languages (`data-i18n-attr="alt:..."`).
 - Terminology: KBTU = ҚБТУ (kk) = КБТУ (ru); "Kazakh-British Technical University" = "Қазақстан-Британ техникалық университеті" = "Казахстанско-Британский технический университет".
 - Never invent facts about the student. If a fact is not in `docs/02_content_privacy.md`, leave a visible `TODO` and report it.

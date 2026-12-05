@@ -1,8 +1,8 @@
 /* All site text. The three objects must always have the same keys. */
 window.I18N = {
   kk: {
-    "meta.title": "Anuarbek Alibek — ҚБТУ-дың бағдарламалық инженерия студенті",
-    "meta.description": "Алматыдағы ҚБТУ-да бағдарламалық инженерия бойынша оқитын Anuarbek Alibek-тің жеке парақшасы: білімі, пәндері, жобалары және байланыс.",
+    "meta.title": "Anuarbek Alibek — ҚБТУ студенті",
+    "meta.description": "Алматыдағы ҚБТУ-да оқитын Anuarbek Alibek-тің жеке парақшасы: білімі, пәндері, жобалары және байланыс.",
     "name": "Anuarbek Alibek",
     "skip": "Негізгі мазмұнға өту",
     "lang.group": "Тіл таңдау",
@@ -18,9 +18,9 @@ window.I18N = {
     "nav.privacy": "Құпиялылық",
 
     "intro.monogram": "AA бас әріптерінен тұратын монограмма",
-    "intro.role": "Бағдарламалық инженерия студенті, ҚБТУ, Алматы",
+    "intro.role": "ҚБТУ студенті, Алматы",
     "intro.heading": "Бұл парақша туралы",
-    "intro.text": "Алматыдағы ҚБТУ-да бағдарламалық инженерия бойынша оқимын. Мұнда білімім, оқу пәндерім, GitHub-тағы ашық жобаларым және менімен байланысу жолы жинақталған.",
+    "intro.text": "Алматыдағы ҚБТУ-да оқимын. Мұнда білімім, оқу пәндерім, GitHub-тағы ашық жобаларым және менімен байланысу жолы жинақталған.",
 
     "education.heading": "Білім",
     "education.universityLabel": "Университет",
@@ -104,8 +104,8 @@ window.I18N = {
   },
 
   ru: {
-    "meta.title": "Anuarbek Alibek — программная инженерия, КБТУ",
-    "meta.description": "Личная страница Anuarbek Alibek, программная инженерия в КБТУ, Алматы: образование, предметы, проекты и контакты.",
+    "meta.title": "Anuarbek Alibek — личная страница, КБТУ",
+    "meta.description": "Личная страница Anuarbek Alibek, учёба в КБТУ, Алматы: образование, предметы, проекты и контакты.",
     "name": "Anuarbek Alibek",
     "skip": "Перейти к содержимому",
     "lang.group": "Выбор языка",
@@ -121,9 +121,9 @@ window.I18N = {
     "nav.privacy": "Приватность",
 
     "intro.monogram": "Монограмма с инициалами AA",
-    "intro.role": "Изучаю программную инженерию в КБТУ, Алматы",
+    "intro.role": "Учусь в КБТУ, Алматы",
     "intro.heading": "Об этой странице",
-    "intro.text": "Я изучаю программную инженерию в КБТУ в Алматы. Здесь собраны сведения о моём образовании, учебные предметы, открытые проекты на GitHub и способ связаться со мной.",
+    "intro.text": "Я учусь в КБТУ в Алматы. Здесь собраны сведения о моём образовании, учебные предметы, открытые проекты на GitHub и способ связаться со мной.",
 
     "education.heading": "Образование",
     "education.universityLabel": "Университет",
@@ -207,8 +207,8 @@ window.I18N = {
   },
 
   en: {
-    "meta.title": "Anuarbek Alibek — Software Engineering student at KBTU",
-    "meta.description": "Personal page of Anuarbek Alibek, a Software Engineering student at KBTU in Almaty: education, subjects, projects and contact.",
+    "meta.title": "Anuarbek Alibek — student at KBTU",
+    "meta.description": "Personal page of Anuarbek Alibek, a student at KBTU in Almaty: education, subjects, projects and contact.",
     "name": "Anuarbek Alibek",
     "skip": "Skip to content",
     "lang.group": "Language",
@@ -224,9 +224,9 @@ window.I18N = {
     "nav.privacy": "Privacy",
 
     "intro.monogram": "Monogram with the initials AA",
-    "intro.role": "Software Engineering student at KBTU, Almaty",
+    "intro.role": "Student at KBTU, Almaty",
     "intro.heading": "About this page",
-    "intro.text": "I study Software Engineering at KBTU in Almaty. This page brings together my education, course subjects, public projects from GitHub and a way to contact me.",
+    "intro.text": "I study at KBTU in Almaty. This page brings together my education, course subjects, public projects from GitHub and a way to contact me.",
 
     "education.heading": "Education",
     "education.universityLabel": "University",
