@@ -1,0 +1,30 @@
+%% Component diagram of the static site
+flowchart TB
+    subgraph host["InfinityFree htdocs (HTTPS)"]
+        direction TB
+        html["index.html<br/>structure + data-i18n keys<br/>(English fallback text)"]
+        nf["404.html"]
+        css["assets/style.css<br/>layout, theme, responsive rules"]
+        i18n["assets/i18n.js<br/>window.I18N = { kk, ru, en }"]
+        app["assets/app.js<br/>LanguageSwitcher | MobileMenu | ContactForm"]
+        fav["assets/favicon.svg"]
+        ht[".htaccess<br/>force HTTPS, 404, headers"]
+    end
+    browser["Visitor's browser"]
+    ls[("localStorage<br/>key: lang")]
+    gh["GitHub (project links)"]
+    mail["Mail client (mailto:)"]
+
+    browser -->|GET over HTTPS| ht
+    ht --> html
+    ht --> nf
+    html --> css
+    html --> i18n
+    html --> app
+    nf --> css
+    nf --> i18n
+    nf --> app
+    app -->|reads strings| i18n
+    app <-->|read / write| ls
+    app -->|opens| mail
+    html -->|external links| gh

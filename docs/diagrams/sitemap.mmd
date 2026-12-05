@@ -1,0 +1,16 @@
+%% Sitemap of the personal website (TSIS #01)
+flowchart TD
+    root["/ (index.html)<br/>one-page site"]
+    root --> intro["#intro<br/>data-section=intro"]
+    root --> edu["#education<br/>data-section=education"]
+    root --> sub["#subjects<br/>data-section=subjects"]
+    root --> act["#activities<br/>data-section=activities"]
+    root --> proj["#projects<br/>data-section=projects"]
+    root --> plans["#plans<br/>data-section=plans"]
+    root --> contact["#contact<br/>data-section=contact"]
+    root --> privacy["#privacy<br/>data-section=privacy"]
+    proj -.-> gh["github.com/alibekn6/*<br/>(external, HTTPS)"]
+    contact -.-> mail["visitor's mail client<br/>(mailto)"]
+    nf["/404.html<br/>any unknown URL"] --> root
+    lang{{"Language: KK | RU | EN<br/>on every page"}} -.-> root
+    lang -.-> nf

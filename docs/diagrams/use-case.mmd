@@ -1,0 +1,26 @@
+%% Use-case diagram (drawn as a flowchart because Mermaid has no native use-case type)
+flowchart LR
+    visitor(("Visitor"))
+    teacher(("Teacher"))
+    recruiter(("Recruiter"))
+    student(("Student<br/>(site owner)"))
+    subgraph site["Personal website"]
+        uc1(["Switch language KK / RU / EN"])
+        uc2(["Read intro, education, subjects"])
+        uc3(["Read activities and plans"])
+        uc4(["Open a project on GitHub"])
+        uc5(["Send a message through the contact form"])
+        uc6(["Read the privacy statement"])
+        uc7(["Update content in i18n.js and upload to InfinityFree"])
+    end
+    visitor --- uc1
+    visitor --- uc2
+    visitor --- uc3
+    visitor --- uc5
+    visitor --- uc6
+    teacher --- uc1
+    teacher --- uc2
+    recruiter --- uc4
+    recruiter --- uc5
+    student --- uc7
+    uc5 -. "includes" .-> uc1

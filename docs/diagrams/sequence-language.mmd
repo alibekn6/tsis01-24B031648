@@ -1,0 +1,23 @@
+%% Sequence diagram: switching the language
+sequenceDiagram
+    actor V as Visitor
+    participant B as Language button<br/>(data-testid=lang-ru)
+    participant A as app.js
+    participant D as i18n.js dictionary
+    participant DOM as Page DOM
+    participant S as localStorage
+
+    V->>B: click "RU"
+    B->>A: setLang("ru")
+    A->>D: I18N["ru"]
+    D-->>A: strings for ru
+    loop every [data-i18n] element
+        A->>DOM: element.textContent = strings[key]
+    end
+    loop every [data-i18n-attr] element
+        A->>DOM: setAttribute(attr, strings[key])
+    end
+    A->>DOM: html lang = "ru", document.title, meta description
+    A->>DOM: aria-pressed=true on RU, false on KK/EN
+    A->>S: setItem("lang", "ru")
+    Note over V,DOM: Next visit: app.js reads ?lang=, then localStorage,<br/>then navigator.language, else "en"
