@@ -6,7 +6,7 @@ Draft of 5 December 2026, written before deployment. The launch paragraph will b
 
 I started with documents, not code: requirements with IDs, a content inventory and a design with wireframes. The first AI exchange was only a review of those requirements, and it already changed the plan: it found that the grader's markers were in no requirement, that "one click" language switching conflicted with buttons hidden in a mobile menu, and that InfinityFree sets its own anti-bot cookie, which my privacy text would have denied.
 
-The initial prompt for the code pointed the agent to these files and listed nine hard requirements. The first output was usable at once, and it also showed the main risk of vibe coding: it called me a "Software Engineering student" because the course has that name. My major was not in the inventory, so this was an invented fact, and I removed it.
+The initial prompt for the code pointed the agent to these files and listed nine hard requirements. The first output was usable at once, and it also showed a risk I had not expected: it called me a "Software Engineering student". The agent had not invented this. One row of my own inventory draft said it, while another row said that the major was still to be confirmed. The agent repeats whatever the context says, including my mistakes, so I removed the claim from the site and from the inventory.
 
 After seeing the first version I changed the design completely, from a warm "notebook" page to a dark style inspired by Linear. Because content, structure and presentation were separate, and because I listed every attribute that must not change, the redesign replaced one stylesheet and the tests gave the same result before and after.
 

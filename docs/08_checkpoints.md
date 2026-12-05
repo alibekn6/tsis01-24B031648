@@ -26,7 +26,7 @@
 ## 04 Quality
 
 - Scope: traceability, executed tests, defects, agentic review and corrections.
-- Ready: docs/tests.csv (34 tests), docs/04_testing.md (defects D-01 ... D-10), docs/05_ai_review.md (R-01 ... R-12).
+- Ready: docs/tests.csv (35 tests), docs/04_testing.md (defects D-01 ... D-10), docs/05_ai_review.md (R-01 ... R-12).
 - Teacher checkpoint: TODO.
 - Changes after it: TODO.
 

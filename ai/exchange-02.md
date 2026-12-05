@@ -153,19 +153,19 @@ Final answer, verbatim (quoted so that its own headings stay inside this section
 The machine log of this exchange (every message, tool call and tool result; local machine details removed) is in [docs/evidence/ai-raw/exchange-02.jsonl](../docs/evidence/ai-raw/exchange-02.jsonl).
 
 ## Output used
-All seven generated files were kept as the first version (commit 253e491): index.html, 404.html, style.css, app.js, i18n.js (90 keys in each of kk, ru, en), favicon.svg and .htaccess. Screenshots of this first usable output are in docs/evidence/first-output/.
+All seven generated files were kept as the first version (tag `v0-first-output`): index.html, 404.html, style.css, app.js, i18n.js (90 keys in each of kk, ru, en), favicon.svg and .htaccess. Screenshots of this first usable output are in docs/evidence/first-output/.
 
 ## Problems found
 I checked the output by serving it locally, taking screenshots in all three languages with a Playwright script (scripts/shots.py) and reading the code:
-- False claim: the title, role line and intro say "Software Engineering student" ("Бағдарламалық инженерия студенті", "Изучаю программную инженерию"), but the major is still TODO in the content inventory (C-05). The course name was taken as the major.
+- Unconfirmed claim: the title, role line and intro say "Software Engineering student" ("Бағдарламалық инженерия студенті", "Изучаю программную инженерию"), but the major is still TODO (C-05). The cause was my own inventory, not an invention of the agent: row C-02 of my draft said "Software Engineering student at KBTU" while C-05 said the major was TODO, and the agent copied C-02. The lesson is that the agent repeats whatever the context says, including my mistakes.
 - The agent said itself that it could not run anything: tests/check_site.py from AGENTS.md does not exist yet, and nothing was checked in a browser by the agent.
 - It flagged that DevOps (fall 2026) may not be "completed" yet; this is a content question for me (TODO in docs/02).
 - Repository names, technology tags and "AA" have no data-i18n key; this is acceptable because they are the same in every language, but it departs from the strict wording in AGENTS.md.
 - No other defects visible at this point: key parity check found 90 identical keys per language, no inline styles or scripts, no external URLs except GitHub links.
 
 ## Changes made
-- Commit 253e491 stores the output unchanged, so the first version stays visible in history.
-- The false "Software Engineering" claim was removed in a later manual commit ("Remove the unconfirmed major from the intro and title").
+- The commit tagged `v0-first-output` stores the output unchanged, so the first version stays visible in history.
+- The unconfirmed "Software Engineering" claim was removed from the site in a manual commit ("Remove the unconfirmed major from the intro and title") and later from row C-02 of the inventory.
 - AGENTS.md was updated to allow untranslated proper names (repository names, technology tags).
 
 ## Verification sources

@@ -5,7 +5,7 @@ Task T7. Seven AI exchanges are preserved in [ai/](../ai/) with the exact prompt
 | # | Stage | What I asked for | Result |
 | --- | --- | --- | --- |
 | 01 | planning | Review of the draft requirements against the assignment rules | 5 new requirement items, 13 rewordings, 3 new risks |
-| 02 | implementation | First version of the site from requirements, inventory, design and wireframes (the initial prompt) | 7 files; one false claim removed by me |
+| 02 | implementation | First version of the site from requirements, inventory, design and wireframes (the initial prompt) | 7 files; one unconfirmed claim (copied from my own inventory draft) removed by me |
 | 03 | testing | A Playwright test script that traces to AC-01 ... AC-15 | tests/check_site.py, 26 checks |
 | 04 | implementation | Visual redesign in a dark Linear-inspired style, behaviour unchanged | New style.css; tests unchanged (24/26) |
 | 05 | debugging | Root cause and fix of the header overflow with enlarged text (D-03) | CSS fix, regression check T-27, a second defect predicted |

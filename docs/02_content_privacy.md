@@ -9,7 +9,7 @@ Every text item exists in all three languages in `src/assets/i18n.js` (same key 
 | # | Item | Section | kk | ru | en | Source | Owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C-01 | Full name: Anuarbek Alibek | intro | yes | yes | yes | Student | Student |
-| C-02 | Role: Software Engineering student at KBTU, Almaty | intro | yes | yes | yes | Student; GitHub profile location "Kazakhstan, Almaty" | Student |
+| C-02 | Role: student at KBTU, Almaty (the major is item C-05; an earlier draft of this row said "Software Engineering student" before the major was confirmed, see ai/exchange-02.md) | intro | yes | yes | yes | Student; GitHub profile location "Kazakhstan, Almaty" | Student |
 | C-03 | Short introduction paragraph | intro | yes | yes | yes | Written by the student with AI help | Student |
 | C-04 | University: Kazakh-British Technical University (KBTU), admitted 2024 (ID prefix 24B) | education | yes | yes | yes | Student | Student |
 | C-05 | Major and year of study: TODO | education | yes | yes | yes | Student | Student |

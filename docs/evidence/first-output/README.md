@@ -1,7 +1,7 @@
 # First usable output
 
 - Exact initial prompt: [../initial-prompt.txt](../initial-prompt.txt) (AI exchange 02, sent 5 December 2026, Claude Code headless, model claude-sonnet-5-5).
-- The generated files, unchanged, are commit `253e491` ("Generate the first version of the site from the initial prompt (AI exchange 02)"): `src/index.html`, `src/404.html`, `src/assets/style.css`, `src/assets/app.js`, `src/assets/i18n.js`, `src/assets/favicon.svg`, `src/.htaccess`.
+- The generated files, unchanged, are the commit tagged `v0-first-output` ("Generate the first version of the site from the initial prompt (AI exchange 02)"; view it with `git show v0-first-output --stat`): `src/index.html`, `src/404.html`, `src/assets/style.css`, `src/assets/app.js`, `src/assets/i18n.js`, `src/assets/favicon.svg`, `src/.htaccess`.
 - Screenshots of that commit, served locally with `python3 -m http.server`:
   - `first-desktop-kk.png`: desktop 1280 px, Kazakh, top of the page
   - `first-mobile-ru.png`: mobile 375 px, Russian, top of the page
