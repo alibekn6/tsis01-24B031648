@@ -53,7 +53,7 @@ window.I18N = {
     "subjects.blockchain.text": "Блокчейннің деректерді орталық басқарусыз қалай сақтап, қалай тексеретіні туралы курс.",
 
     "activities.heading": "Белсенділік",
-    "activities.extraHeading": "Оқудан тыс қызмет",
+    "activities.extraHeading": "Сабақтан тыс",
     "activities.nfactorial": "nFactorial Incubator 2025: үй тапсырмасы ретіндегі жобалар, мысалы флеш-карточкалар арқылы жаттауға арналған қосымша.",
     "activities.hobbiesHeading": "Хобби және қызығушылықтар",
     "activities.hobbies": "Спорт: шаңғы тебу, гибридті жаттығулар (hybrid athlete) және марафон жүгіру.",
