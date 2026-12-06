@@ -1,6 +1,6 @@
 # Content, privacy and ethics
 
-Task T2. This file is the single source of facts for the website. A fact that is not listed here must not appear on the site. Status on 6 December 2026: the personal facts below were entered by the student on that day. Two kinds of content were not provided and are therefore left out of the site instead of being invented: achievements (C-09) and study plans (part of C-12).
+Task T2. This file is the single source of facts for the website. A fact that is not listed here must not appear on the site. Status on 6 December 2026: the personal facts below were entered by the student on that day. One kind of content was not provided and is therefore left out of the site instead of being invented: study plans (part of C-12).
 
 ## Content inventory (kk, ru, en)
 
@@ -16,7 +16,7 @@ Every text item exists in the three required languages in `src/assets/i18n.js` (
 | C-06 | Previous high school (name and city only): Specialized School No. 178, Almaty | education | yes | yes | yes | Student, 6 December 2026 | Student |
 | C-07 | Subjects with one-sentence descriptions: Programming Principles 2 (Python), Object-Oriented Programming and Design (Java), Algorithms and Data Structures (C++), Computer Networks, DevOps (shown with its term, fall 2026), AI-Driven Software Engineering, Introduction to Machine Learning, Blockchain | subjects | yes | yes | yes | Course repositories on github.com/alibekn6 (pp2, OOP, ads25, networks, devops); Introduction to Machine Learning and Blockchain added by the student on 6 December 2026 | Student |
 | C-08 | Extracurricular: nFactorial Incubator 2025 (confirmed by the student); system architecture work outside classes | activities | yes | yes | yes | Student; repositories nfactorial25hw, flashcards-master | Student |
-| C-09 | Achievements: none provided for v1.0, so the site has no achievements block (nothing was invented) | activities | - | - | - | - | Student |
+| C-09 | Achievement: alongside the studies, work as an engineer at a startup, building products that make large organizations more efficient (the employer is not named) | activities | yes | yes | yes | Student, 6 December 2026 | Student |
 | C-10 | Technical interests: computer science in depth, infrastructure and system design (how processors and memory work, algorithms). Hobbies: skiing, hybrid athlete training, marathon running. Other interests: defence technology, air defence, Formula 1, aerodynamics, aerospace engineering | activities | yes | yes | yes | Student, 6 December 2026 | Student |
 | C-11 | Projects: booking-service, devsecops-pipeline, pg-10m-loadtest, chaat (client + API), sezinis-algo, micrograd-notes (list confirmed by the student) | projects | yes | yes | yes | Public repositories on github.com/alibekn6, descriptions taken from each README/description | Student |
 | C-12 | Goal, in the student's own words: to solve world-scale problems through engineering (building tools for large companies is current work, stated in the intro, not a plan). Study plans: not provided for v1.0, left out | plans | yes | yes | yes | Student, 6 December 2026 | Student |

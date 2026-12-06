@@ -16,7 +16,7 @@ The most useful exchanges were the narrow ones. For debugging I gave exact numbe
 
 The agent was never allowed to run commands, so nothing counts as working until I ran it. I ran the 27 automated checks in Chromium, Firefox and WebKit after every change, compared screenshots pixel by pixel after the refactoring, tested the site under its real security headers with a small local server, and reproduced each review finding with a script before fixing it. Checking InfinityFree's own forum corrected me: I had assumed manual certificate renewal, which is not true for free subdomains.
 
-Two tests were reported as FAIL until 6 December, while my personal content was placeholders; with the real facts all 27 checks pass. I had no achievements or study plans ready, so I removed those blocks instead of letting the AI fill them.
+Two tests were reported as FAIL until 6 December, while my personal content was placeholders; with the real facts all 27 checks pass. Where I had no content ready (study plans), I removed the block instead of letting the AI fill it.
 
 ## Remaining limitations
 
