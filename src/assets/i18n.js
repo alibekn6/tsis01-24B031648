@@ -57,7 +57,7 @@ window.I18N = {
     "activities.nfactorial": "nFactorial Incubator 2025: үй тапсырмалары ретінде жобалар жасадым, мысалы флеш-карточкалармен оқуға арналған қосымша.",
     "activities.architecture": "Сабақтан тыс уақытта жүйелік архитектурамен де айналысамын.",
     "activities.hobbiesHeading": "Хобби және қызығушылықтар",
-    "activities.tech": "Computer science, инфрақұрылым және жүйелік дизайнға терең қызығамын: процессор мен жадтың қалай жұмыс істейтіні, алгоритмдер.",
+    "activities.tech": "Инженерия: терең computer science (процессор, жад, алгоритмдер), инфрақұрылым және жүйелік дизайн.",
     "activities.hobbies": "Спорт: шаңғы тебу, гибридті жаттығулар (hybrid athlete) және марафон жүгіру.",
     "activities.interests": "Басқа қызығушылықтарым: қорғаныс технологиялары, әуе шабуылына қарсы қорғаныс, «Формула-1», аэродинамика және аэроғарыш инженериясы.",
 
@@ -162,7 +162,7 @@ window.I18N = {
     "activities.nfactorial": "nFactorial Incubator 2025: домашние проекты, например приложение для учёбы с флеш-карточками.",
     "activities.architecture": "Вне занятий я также занимаюсь системной архитектурой.",
     "activities.hobbiesHeading": "Хобби и интересы",
-    "activities.tech": "Глубоко интересуюсь computer science, инфраструктурой и системным дизайном: как работают процессор и память, алгоритмы.",
+    "activities.tech": "Инженерия: глубокий computer science (процессор, память, алгоритмы), инфраструктура и системный дизайн.",
     "activities.hobbies": "Спорт: лыжи, гибридные тренировки (hybrid athlete) и марафонский бег.",
     "activities.interests": "Другие интересы: оборонные технологии, противовоздушная оборона, «Формула-1», аэродинамика и аэрокосмическая инженерия.",
 
@@ -267,7 +267,7 @@ window.I18N = {
     "activities.nfactorial": "nFactorial Incubator 2025: homework projects such as a flashcards study app.",
     "activities.architecture": "Outside my classes I also work on system architecture.",
     "activities.hobbiesHeading": "Hobbies and interests",
-    "activities.tech": "I am deeply interested in computer science, infrastructure and system design: how processors and memory work, and algorithms.",
+    "activities.tech": "Engineering: deep computer science (processors, memory, algorithms), infrastructure and system design.",
     "activities.hobbies": "Sport: skiing, hybrid athlete training and marathon running.",
     "activities.interests": "Other interests: defence technology, air defence, Formula 1, aerodynamics and aerospace engineering.",
 
