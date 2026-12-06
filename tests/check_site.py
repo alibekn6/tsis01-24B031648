@@ -10,6 +10,7 @@ check returns (ok, actual). A check that raises an exception is reported as FAIL
 """
 import argparse
 import json
+import os
 import re
 import sys
 from contextlib import contextmanager
@@ -781,7 +782,10 @@ def main():
         browsers, launch_errors = {}, {}
         for name in [n.strip() for n in args.browsers.split(",") if n.strip()]:
             try:
-                browsers[name] = getattr(playwright, name).launch()
+                # CHROMIUM_ARGS lets a run map the host name to an IP while DNS is still propagating,
+                # for example: CHROMIUM_ARGS="--host-resolver-rules=MAP example.com 203.0.113.5"
+                extra = os.environ.get("CHROMIUM_ARGS", "").split("|") if name == "chromium" and os.environ.get("CHROMIUM_ARGS") else []
+                browsers[name] = getattr(playwright, name).launch(args=extra)
             except Exception as exc:
                 launch_errors[name] = str(exc).strip().splitlines()[0][:80]
         if not browsers:

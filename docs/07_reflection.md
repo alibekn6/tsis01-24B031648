@@ -1,6 +1,6 @@
 # Reflection (400-600 words)
 
-Draft of 6 December 2026, written before deployment. The launch paragraph will be updated after the site is on InfinityFree.
+Written on 6 December 2026, the day of the launch.
 
 ## From first prompt to launch
 
@@ -20,8 +20,8 @@ Two tests were reported as FAIL until 6 December, while my personal content was 
 
 ## Remaining limitations
 
-- The site is not deployed yet, so HTTPS, the redirect, the 404 mapping and the response headers are untested on the host.
-- No other person has tested it yet; the task sheet is ready.
+- The site went live 66 minutes before the deadline: on the host I confirmed HTTPS, the redirect, the 404 page and the security headers in Chromium only, because DNS for the new subdomain had not propagated.
+- No other person has tested it, and no supervision checkpoint took place.
 - Without JavaScript only the English text is shown.
 - The contact form depends on a mail client on the visitor's device.
 - There is only a dark theme, and the header takes two rows on tablets.
@@ -29,6 +29,6 @@ Two tests were reported as FAIL until 6 December, while my personal content was 
 
 ## Next improvement
 
-First the open items above: deployment, the hosted test run and the user test. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
+First the open items above: a three-browser hosted run and the user test. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
 
 What I take from this work: the AI was fast at producing code and good at finding problems, but every important result needed my own measurement. Exchanges with files, constraints and numbers gave answers I could check; the review's guesses about hosting stay on my list.

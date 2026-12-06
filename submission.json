@@ -2,7 +2,7 @@
   "student_id": "24B031648",
   "full_name": "Anuarbek Alibek",
   "group": "Thu, 14 - 17",
-  "site_url": "https://",
+  "site_url": "https://alibekkk.freedev.app",
   "repo_url": "https://github.com/alibekn6/tsis01-24B031648",
   "release_tag": "v1.0",
   "vibe_platform": "Claude Code",
@@ -20,6 +20,7 @@
     "Dark theme only; between 720 and 1023 px the header takes two rows",
     "InfinityFree shows its own JavaScript and cookie check before the first page load, so tools without JavaScript cannot read the site",
     "No achievements and no study plans are listed: none were provided for v1.0, and nothing was invented to fill them",
-    "Simplified Chinese (zh) is an optional fourth language: an AI translation that has not been reviewed by a Chinese speaker"
+    "Simplified Chinese (zh) is an optional fourth language: an AI translation that has not been reviewed by a Chinese speaker",
+    "A new InfinityFree subdomain can take up to 72 hours to resolve everywhere (DNS); on the launch evening some resolvers still pointed to a placeholder"
   ]
 }

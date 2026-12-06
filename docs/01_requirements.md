@@ -76,8 +76,8 @@ Priorities use MoSCoW-style levels from requirements.csv (high = must, medium = 
 | 6 | Contact form with validation in three languages | FR-08 | high | 2 | done |
 | 7 | Activities, plans and privacy sections | FR-05, FR-07, FR-09, NFR-04 | high | 2 | done, with two gaps: no achievements (FR-05) and no study plans (FR-07), because none were provided |
 | 8 | 404 page | FR-11 | low | 2 | done |
-| 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06, AC-14 | high | 2 | done locally; hosted check open |
-| 10 | Deployment to InfinityFree and hosted tests | Task T8 | high | 2 | open |
+| 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06, AC-14 | high | 2 | done; redirect and headers confirmed on the host, Lighthouse only local |
+| 10 | Deployment to InfinityFree and hosted tests | Task T8 | high | 2 | done on 6 December (Chromium only, see docs/06) |
 | 11 | Optional fourth language: Simplified Chinese | FR-13 | low | 2 | done (AI translation, AI exchange 08; no review by a Chinese speaker) |
 
 **Iteration 1 (5 December 2026):** structure, language switching, responsive layout and accessibility basics. Goal: a local version that passes the automated marker checks.

@@ -1,56 +1,64 @@
 # Deployment and launch
 
-Task T8. **Status on 6 December 2026: not deployed yet.** The site is finished and tested locally; the items marked TODO are filled in after the upload. Nothing below is reported as done unless it says so.
+Task T8. **Status on 6 December 2026: deployed.** The site was uploaded to InfinityFree on 6 December 2026 at 22:53 (UTC+5) and checked on the host the same evening. What could not be checked in the remaining time is listed as open below.
 
 ## Hosting platforms (all must use HTTPS)
 
 | Platform | Used for | HTTPS |
 | --- | --- | --- |
-| InfinityFree (free hosting, free subdomain) | Public website | TODO: confirm that the free subdomain has its SSL certificate active (InfinityFree's forum says free subdomains get SSL by default); `.htaccess` redirects http:// to https:// |
+| InfinityFree (free hosting, free subdomain `alibekkk.freedev.app`) | Public website | Yes: the server presents a valid certificate for `freedev.app` (issuer ZeroSSL, valid until 2 February 2027); `.htaccess` redirects http:// to https:// (test T-23) |
 | GitHub (public repository) | Source code, documents, release tag | Yes (github.com is HTTPS only) |
 
 ## Public URL
 
-TODO: `https://<subdomain>` (also goes into `submission.json`, `submission/04_Demo.txt` and the form).
+https://alibekkk.freedev.app
 
 ## Release tag
 
-`v1.0`; commit SHA: TODO (`git rev-parse v1.0`, the full 40 characters go into the form).
+`v1.0` on the `main` branch of https://github.com/alibekn6/tsis01-24B031648. The full 40-character commit SHA is the one the tag points to (`git rev-parse v1.0^{commit}`); it is entered in the submission form. It cannot be written inside this file, because the file is part of that commit.
 
 ## Launch date
 
-TODO.
+6 December 2026, 22:53 (UTC+5): account created at 22:46, files uploaded to `htdocs/` at 22:53.
 
 ## Screenshots
 
-TODO after upload: `docs/evidence/hosted-desktop-kk.png`, `hosted-desktop-ru.png`, `hosted-desktop-en.png`, `hosted-mobile-kk.png`, `hosted-mobile-ru.png`, `hosted-mobile-en.png`, `hosted-404.png`, `hosted-https.png`.
+Taken from the hosted site on 6 December 2026: [evidence/hosted-desktop-kk.png](evidence/hosted-desktop-kk.png), [hosted-desktop-ru.png](evidence/hosted-desktop-ru.png), [hosted-desktop-en.png](evidence/hosted-desktop-en.png), [hosted-mobile-kk.png](evidence/hosted-mobile-kk.png), [hosted-404.png](evidence/hosted-404.png).
 
 ## Checks on hosted site
 
-Planned procedure (the same automated script as for the local version, plus manual checks on a phone):
+What was done:
 
-1. Upload the contents of `src/` (including the hidden `.htaccess`) to `htdocs/` with the File Manager.
-2. Check in the control panel that the SSL certificate of the subdomain is active (request it there if it is not) and wait until `https://` opens without a warning.
-3. Run `python3 tests/check_site.py https://<subdomain>/ --browsers chromium,firefox,webkit --external --json docs/evidence/hosted-results.json`.
-4. Open the site on a real phone; check KK / RU / EN, the menu, every section, Kazakh letters, the contact form and a wrong URL (404 page).
-5. Open `http://<subdomain>/` and confirm the redirect to `https://`.
-6. Record results as hosted tests in `docs/tests.csv` (category `deployed`).
+1. The contents of `src/` (including the hidden `.htaccess`) were uploaded as one archive and unpacked in `htdocs/` with the File Manager.
+2. The automated script was run against the hosted address in Chromium: `python3 tests/check_site.py https://alibekkk.freedev.app/ --browsers chromium`. Log: [evidence/runs/run10-hosted-chromium.txt](evidence/runs/run10-hosted-chromium.txt). Result: 24 of 27 checks pass. Not passed: T-08: exception: Page.goto: Timeout 10000ms exceeded.; T-11: exception: APIRequestContext.get: Timeout 10000ms exceeded.; T-21: exception: APIRequestContext.get: Timeout 10000ms exceeded..
+3. Response headers of the hosted page were read with a script.
 
-| Check | Result |
+A limitation of this run that I state openly: the subdomain was created 10 minutes before the test, and public DNS resolvers (1.1.1.1, 8.8.8.8) still returned the registry's placeholder address instead of the hosting server. For the run I pointed the browser at the hosting server's address (`--host-resolver-rules`, option `CHROMIUM_ARGS` of the script), so the requests went to the real host with the real host name and certificate. Firefox and WebKit have no such option, so the hosted run is Chromium only; the three-browser result is the local one (run9).
+
+| Check | Result on the hosted site |
 | --- | --- |
-| Three languages on desktop and mobile | TODO |
-| Navigation paths and anchors | TODO |
-| Assets load (CSS, JS, favicon), no console errors | TODO |
-| Contact form validation and mailto draft | TODO |
-| http:// redirects to https://, no mixed content | TODO |
-| Custom 404 page | TODO |
-| Kazakh and Cyrillic characters | TODO |
+| Languages on desktop and mobile (kk, ru, en, zh) | T-03 PASS, T-04 PASS, T-15 PASS |
+| Navigation paths and anchors | T-08 FAIL: exception: Page.goto: Timeout 10000ms exceeded.; T-11 FAIL: exception: APIRequestContext.get: Timeout 10000ms exceeded. |
+| Assets load (CSS, JS, favicon), no console errors | T-22 PASS: no console errors, failed requests, error responses or http:// requests on index and 404 |
+| Contact form validation and mailto draft | T-12 PASS, T-13 PASS, T-14 PASS |
+| http:// redirects to https://, no mixed content | T-23 PASS: http://alibekkk.freedev.app/ -> https://alibekkk.freedev.app/?i=1 |
+| Custom 404 page | T-20 PASS: custom 404 in ru with a link to /; missing URL served the custom page |
+| Kazakh and Cyrillic characters | T-03 and T-04 compare hand-written Kazakh and Russian strings with the page: PASS |
+| Security headers | Present on the hosted page: Content-Security-Policy (`default-src 'self'` ...), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`; the page works under them with no console errors |
+
+Still open after launch:
+
+- A hosted run in Firefox and WebKit and the external-link check, once DNS has propagated.
+- A check on a real phone and the manual test with another person ([evidence/manual-test-sheet.md](evidence/manual-test-sheet.md)); neither was done before the deadline.
+- Lighthouse on the hosted address (NFR-06 was measured only locally).
 
 ## Hosting limitations
 
-Known limits of InfinityFree free hosting that affect this site (from InfinityFree's own forum articles, see ai/exchange-01.md):
+Known limits of InfinityFree free hosting that affect this site (from InfinityFree's own forum articles, see ai/exchange-01.md), with what I saw on the host:
 
-- A mandatory browser security check answers the first request with a small JavaScript challenge and sets a technical cookie (`__test`). Real browsers pass it without noticing; tools without JavaScript (curl, some link checkers, some search crawlers) do not see the real page. The site itself sets no cookies; the privacy statement mentions the host's cookie.
+- A mandatory browser security check answers the first request with a small JavaScript challenge and sets a technical cookie (`__test`). Confirmed: the first response is a script page from the host, then the browser is sent to `/?i=1` and gets the real page. Real browsers pass it without noticing; tools without JavaScript (curl, some link checkers, some search crawlers) do not see the real page. The site itself sets no cookies; the privacy statement mentions the host's cookie.
+- The challenge page did not conflict with the site's Content-Security-Policy, because the policy is sent only with the real page.
 - PHP `mail()` is restricted and there is no SMTP service, so the contact form opens the visitor's mail client instead of sending from the server (decision D-03).
 - No shell access and no build step: only uploaded files are served, which is why the site has no build tooling (decision D-01).
-- Whether the free plan applies the `Header` directives of `.htaccess` (Content-Security-Policy and others) is TODO: to be checked in the response headers after upload.
+- The free plan does apply the `Header` directives of `.htaccess`: the three security headers arrive with the page.
+- A new subdomain is not visible everywhere at once: the host says DNS can take up to 72 hours. On the evening of the launch some resolvers still pointed to the old placeholder.

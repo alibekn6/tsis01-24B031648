@@ -14,7 +14,7 @@
 
 | What | Link |
 | --- | --- |
-| Website (HTTPS) | TODO: InfinityFree subdomain |
+| Website (HTTPS) | https://alibekkk.freedev.app |
 | Repository | https://github.com/alibekn6/tsis01-24B031648 |
 | Release | tag `v1.0` |
 

@@ -26,13 +26,13 @@
 ## 04 Quality
 
 - Scope: traceability, executed tests, defects, agentic review and corrections.
-- Ready: docs/tests.csv (35 tests, all PASS since 6 December), docs/04_testing.md (defects D-01 ... D-10), docs/05_ai_review.md (R-01 ... R-12).
+- Ready: docs/tests.csv (37 tests: 36 PASS, 1 FAIL, the hosted run T-37), docs/04_testing.md (defects D-01 ... D-10), docs/05_ai_review.md (R-01 ... R-12).
 - Teacher checkpoint: did not take place.
 - Changes after it: none from a teacher.
 
 ## 05 Launch
 
 - Scope: public URL, final evidence, reflection and short demonstration.
-- Ready: not yet; the site is not deployed (docs/06_deployment.md).
+- Ready: site deployed on 6 December 2026 at https://alibekkk.freedev.app, hosted checks in docs/06_deployment.md.
 - Teacher checkpoint: did not take place.
 - Changes after it: none from a teacher.
