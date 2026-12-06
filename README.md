@@ -20,7 +20,7 @@
 
 ## Scope
 
-A static personal website in Kazakh, Russian and English: introduction, education (KBTU and previous school), completed subjects, activities and achievements, projects, future plans, contact and privacy statement. It runs on InfinityFree free hosting over HTTPS, with no login, database, cookies or analytics. Details: [docs/01_requirements.md](docs/01_requirements.md).
+A static personal website in Kazakh, Russian and English: introduction, education (KBTU and previous school), subjects, activities and hobbies, projects, career plan, contact and privacy statement. It runs on InfinityFree free hosting over HTTPS, with no login, database, cookies or analytics. Details: [docs/01_requirements.md](docs/01_requirements.md).
 
 ## How to run
 

@@ -41,7 +41,7 @@ The first generated version had a warm "notebook" look (off-white paper, serif h
 - One system sans-serif stack for all text (Inter only if the visitor already has it; nothing is downloaded), tight heading tracking, monospace only for small labels and tags.
 - Sticky translucent header with blur, hero with a pill, large name, short lead and two buttons, bordered panels and cards, pills for technology tags.
 - Measured contrast (WCAG formula): text 18.7:1, secondary text 6.1:1 (5.6:1 on cards), links 6.9:1, error text 7.9:1, white on the button 4.7:1.
-- Unfinished content is impossible to miss: every TODO placeholder is an amber dashed pill.
+- While content was missing, every TODO placeholder was an amber dashed pill that could not be overlooked; the style was deleted together with the last placeholder on 6 December 2026.
 
 Only the general style was taken as inspiration; no Linear logo, text, illustration, font file or code is used.
 

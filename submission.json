@@ -17,6 +17,7 @@
     "Without JavaScript the page shows only the English text and the contact form is disabled",
     "The contact form opens the visitor's mail client (mailto:); nothing is sent from the server",
     "Dark theme only; between 720 and 1023 px the header takes two rows",
-    "InfinityFree shows its own JavaScript and cookie check before the first page load, so tools without JavaScript cannot read the site"
+    "InfinityFree shows its own JavaScript and cookie check before the first page load, so tools without JavaScript cannot read the site",
+    "No achievements and no study plans are listed: none were provided for v1.0, and nothing was invented to fill them"
   ]
 }

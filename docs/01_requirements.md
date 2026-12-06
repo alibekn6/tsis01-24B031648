@@ -52,7 +52,7 @@ In scope:
 | RK-07 | Contact form used for spam | Low | Low | No server storage; the form only opens the visitor's own mail client |
 | RK-08 | InfinityFree free hosting answers the first request with a JavaScript anti-bot check that sets its own cookie; this can confuse link checkers and contradicts a "no cookies" claim | High | Medium | Privacy statement separates the site (no cookies) from the host (anti-bot cookie); hosted tests run in a real browser |
 | RK-09 | Account, subdomain or free SSL certificate setup takes hours close to the deadline | Medium | High | Create the account and request the certificate as early as possible; keep the site fully testable locally |
-| RK-10 | Facts still marked TODO block the content | High | High | Placeholders are visible TODO markers and are listed in docs/02; release only after all are resolved |
+| RK-10 | Facts still marked TODO block the content | High | High | Placeholders were visible TODO markers listed in docs/02. Closed on 6 December 2026: the facts were entered; achievements and study plans were not provided and were left out instead of invented |
 
 ## Exclusions
 
@@ -68,13 +68,13 @@ Priorities use MoSCoW-style levels from requirements.csv (high = must, medium = 
 
 | Rank | Item | Requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Page skeleton with semantic sections, data-section markers and metadata | FR-02, FR-03, FR-04, FR-10, FR-12 | high | 1 | done (education facts TODO) |
+| 1 | Page skeleton with semantic sections, data-section markers and metadata | FR-02, FR-03, FR-04, FR-10, FR-12 | high | 1 | done |
 | 2 | Language switcher, dictionary file, html lang, localStorage | FR-01, NFR-02, NFR-07, NFR-08 | high | 1 | done |
 | 3 | Responsive layout and mobile menu | FR-10, NFR-01 | high | 1 | done |
 | 4 | Accessibility basics: skip link, focus, alt text, contrast | NFR-03 | high | 1 | done |
 | 5 | Projects with public links (own public repositories only) | FR-06, NFR-05 | high | 2 | done |
-| 6 | Contact form with validation in three languages | FR-08 | high | 2 | done (public email still TODO) |
-| 7 | Activities, plans and privacy sections | FR-05, FR-07, FR-09, NFR-04 | high | 2 | structure done, content TODO |
+| 6 | Contact form with validation in three languages | FR-08 | high | 2 | done |
+| 7 | Activities, plans and privacy sections | FR-05, FR-07, FR-09, NFR-04 | high | 2 | done, with two gaps: no achievements (FR-05) and no study plans (FR-07), because none were provided |
 | 8 | 404 page | FR-11 | low | 2 | done |
 | 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06, AC-14 | high | 2 | done locally; hosted check open |
 | 10 | Deployment to InfinityFree and hosted tests | Task T8 | high | 2 | open |
@@ -83,6 +83,6 @@ Priorities use MoSCoW-style levels from requirements.csv (high = must, medium = 
 
 **Iteration 2 (5-6 December 2026):** remaining content sections, contact form, 404, security and performance pass, agentic review fixes, deployment and hosted tests.
 
-Changes between the iterations that were not in the first plan: the complete visual redesign in a dark Linear-inspired style (my decision after seeing the first version, AI exchange 04), the fix for enlarged text (D-03 ... D-05) and the nine changes that came out of the agentic review (docs/05_ai_review.md).
+Changes between the iterations that were not in the first plan: the complete visual redesign in a dark Linear-inspired style (my decision after seeing the first version, AI exchange 04), the fix for enlarged text (D-03 ... D-05) and the nine changes that came out of the agentic review (docs/05_ai_review.md). On 6 December the placeholders were replaced with my real facts, two subjects were added (Introduction to Machine Learning, Blockchain), and the achievements and study-plan blocks were removed because I had nothing verified to put there.
 
 What changed after each supervision checkpoint is recorded in [08_checkpoints.md](08_checkpoints.md).

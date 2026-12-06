@@ -1,6 +1,6 @@
 # Deployment and launch
 
-Task T8. **Status on 5 December 2026: not deployed yet.** The site is finished and tested locally; the items marked TODO are filled in after the upload. Nothing below is reported as done unless it says so.
+Task T8. **Status on 6 December 2026: not deployed yet.** The site is finished and tested locally; the items marked TODO are filled in after the upload. Nothing below is reported as done unless it says so.
 
 ## Hosting platforms (all must use HTTPS)
 

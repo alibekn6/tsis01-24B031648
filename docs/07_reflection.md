@@ -1,6 +1,6 @@
 # Reflection (400-600 words)
 
-Draft of 5 December 2026, written before deployment. The launch paragraph will be updated after the site is on InfinityFree.
+Draft of 6 December 2026, written before deployment. The launch paragraph will be updated after the site is on InfinityFree.
 
 ## From first prompt to launch
 
@@ -14,9 +14,9 @@ The most useful exchanges were the narrow ones. For debugging I gave exact numbe
 
 ## What I verified
 
-The agent was never allowed to run commands, so nothing counts as working until I ran it. I ran the 27 automated checks in Chromium, Firefox and WebKit after every change, compared screenshots pixel by pixel after the refactoring, recalculated the contrast ratios, tested the site under its real security headers with a small local server, and reproduced each review finding with a script before fixing it. I checked factual claims about InfinityFree in its own forum, and that check corrected me: I had assumed manual certificate renewal, which is not true for free subdomains.
+The agent was never allowed to run commands, so nothing counts as working until I ran it. I ran the 27 automated checks in Chromium, Firefox and WebKit after every change, compared screenshots pixel by pixel after the refactoring, recalculated the contrast ratios, tested the site under its real security headers with a small local server, and reproduced each review finding with a script before fixing it. Checking InfinityFree's own forum corrected me: I had assumed manual certificate renewal, which is not true for free subdomains.
 
-Two tests still fail, and I report them as FAIL: the education facts and other personal content are placeholders until I enter the real ones.
+Two tests were reported as FAIL until 6 December, while my personal content was placeholders; with the real facts all 27 checks pass. I had no achievements or study plans ready, so I removed those blocks instead of letting the AI fill them.
 
 ## Remaining limitations
 
@@ -29,6 +29,6 @@ Two tests still fail, and I report them as FAIL: the education facts and other p
 
 ## Next improvement
 
-First the open items above: real content, deployment, the hosted test run and the user test. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
+First the open items above: deployment, the hosted test run and the user test. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
 
 What I take from this work: the AI was fast at producing code and good at finding problems, but every important result needed my own measurement. The exchanges where I supplied files, constraints and numbers gave answers I could check; the review's guesses about hosting could not be checked from a desk and stay on my list.

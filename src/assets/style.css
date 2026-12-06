@@ -16,8 +16,6 @@
   --accent-hover: #515cc4; /* darker, so that hover keeps the contrast */
   --on-accent: #ffffff;
   --error: #ff7b72;
-  --warning: #f2c265;
-  --warning-tint: rgba(242, 194, 101, 0.1);
 
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
@@ -526,23 +524,6 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* ---------- Placeholders: must be impossible to miss before release ---------- */
-
-.todo {
-  width: fit-content;
-  max-width: 100%;
-  padding: 0.25rem 0.75rem;
-  background: var(--warning-tint);
-  color: var(--warning);
-  border: 1px dashed var(--warning);
-  border-radius: 14px;
-  font-size: 0.875rem;
-}
-
-.facts dd.todo {
-  justify-self: start;
-}
-
 /* ---------- Cards ---------- */
 
 .cards {
@@ -909,7 +890,6 @@ main {
     --text: #000000;
     --text-secondary: #333333;
     --link: #2c358f;
-    --warning: #6b4a00;
     --line: #cccccc;
     --line-strong: #999999;
   }

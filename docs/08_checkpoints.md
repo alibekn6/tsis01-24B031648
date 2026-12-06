@@ -1,6 +1,6 @@
 # Supervision checkpoints
 
-**Status on 5 December 2026: TODO, to be completed by me before release.** For each checkpoint this file must say whether the meeting with the teacher took place, on which date, what feedback was given and what changed afterwards. If a checkpoint did not take place, it will say so. Until then, each section lists only what was ready for that checkpoint and where it is in the repository; no teacher feedback is claimed.
+**Status on 6 December 2026: TODO, to be completed by me before release.** For each checkpoint this file must say whether the meeting with the teacher took place, on which date, what feedback was given and what changed afterwards. If a checkpoint did not take place, it will say so. Until then, each section lists only what was ready for that checkpoint and where it is in the repository; no teacher feedback is claimed.
 
 ## 01 Requirements
 
@@ -26,7 +26,7 @@
 ## 04 Quality
 
 - Scope: traceability, executed tests, defects, agentic review and corrections.
-- Ready: docs/tests.csv (35 tests), docs/04_testing.md (defects D-01 ... D-10), docs/05_ai_review.md (R-01 ... R-12).
+- Ready: docs/tests.csv (35 tests, all PASS since 6 December), docs/04_testing.md (defects D-01 ... D-10), docs/05_ai_review.md (R-01 ... R-12).
 - Teacher checkpoint: TODO.
 - Changes after it: TODO.
 

@@ -21,7 +21,8 @@ LANGS = ["kk", "ru", "en"]
 SECTIONS = ["intro", "education", "subjects", "activities", "projects", "plans", "contact", "privacy"]
 SUBJECTS_EN = ["Programming Principles 2", "Object-Oriented Programming and Design",
                "Algorithms and Data Structures", "Computer Networks", "DevOps",
-               "AI-Driven Software Engineering"]  # inventory item C-07
+               "AI-Driven Software Engineering", "Introduction to Machine Learning",
+               "Blockchain"]  # inventory item C-07
 TITLE_WORD = {"kk": "ҚБТУ", "ru": "КБТУ", "en": "KBTU"}
 SAMPLES = {  # selector -> expected visible text, written by hand (not read from i18n.js)
     "kk": {"#education h2": "Білім", '.section-nav a[href="#education"]': "Білім",
@@ -364,7 +365,7 @@ def check_subjects(env):
                 problems.append("%s: %r has no proper description" % (lang, en_name))
             elif re.search(r"[.!?]\s+\S", card["text"]):
                 problems.append("%s: %r has more than one sentence" % (lang, en_name))
-    return verdict(problems, "6 subjects with name and one-sentence description in kk, ru, en, nothing extra")
+    return verdict(problems, "%d subjects with name and one-sentence description in kk, ru, en, nothing extra" % len(SUBJECTS_EN))
 
 
 def check_project_links(env):

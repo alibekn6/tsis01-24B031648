@@ -1,8 +1,8 @@
 /* ---------- Configuration ---------- */
 
-/* Recipient of the contact form. Replace when a public address is chosen.
+/* Recipient of the contact form: the public address shown in the Contact section.
    Global on purpose: check T-25 in tests/check_site.py reads it by this name. */
-const CONTACT_EMAIL = "TODO-public-email@example.com";
+const CONTACT_EMAIL = "al_anuarbek@kbtu.kz";
 
 (function () {
   "use strict";
