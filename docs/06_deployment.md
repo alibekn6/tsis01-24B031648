@@ -1,6 +1,6 @@
 # Deployment and launch
 
-Task T8. **Status on 6 December 2026: deployed.** The site was uploaded to InfinityFree on 6 December 2026 at 22:53 (UTC+5) and checked on the host the same evening. What could not be checked in the remaining time is listed as open below.
+Task T8. **Status on 6 December 2026: deployed.** The site was uploaded to InfinityFree on 6 December 2026 at 22:53 (UTC+5) and checked on the host the same evening. The final hosted run passed all 27 checks in Chromium, Firefox and WebKit. What was not checked is listed as open below.
 
 ## Hosting platforms (all must use HTTPS)
 
@@ -32,10 +32,14 @@ What was done:
 1. The contents of `src/` (including the hidden `.htaccess`) were uploaded as one archive and unpacked in `htdocs/` with the File Manager.
 2. The automated script was run against the hosted address in Chromium: `python3 tests/check_site.py https://alibekkk.freedev.app/ --browsers chromium`. Log: [evidence/runs/run10-hosted-chromium.txt](evidence/runs/run10-hosted-chromium.txt). Result: 24 of 27 checks pass. A second run five minutes later passed 25 of 27 ([evidence/runs/run11-hosted-chromium-second.txt](evidence/runs/run11-hosted-chromium-second.txt)): T-08, a page-load timeout in the first run, passed. Not passed in the first run: T-08: exception: Page.goto: Timeout 10000ms exceeded.; T-11: exception: APIRequestContext.get: Timeout 10000ms exceeded.; T-21: exception: APIRequestContext.get: Timeout 10000ms exceeded..
 3. Response headers of the hosted page were read with a script.
+4. At about 23:25 I uploaded the files again, because one content block (achievements) had been added after the first upload. A run right after it passed 27 of 27 in Chromium ([evidence/runs/run13-hosted-after-reupload-chromium.txt](evidence/runs/run13-hosted-after-reupload-chromium.txt)).
+5. By then DNS had reached my network, so the final run needed no host mapping: `python3 tests/check_site.py https://alibekkk.freedev.app/ --browsers chromium,firefox,webkit --external`. Result: 27 of 27 in Chromium, Firefox and WebKit, including the http to https redirect and all external links ([evidence/runs/run14-hosted-final-three-browsers-external.txt](evidence/runs/run14-hosted-final-three-browsers-external.txt)). This is the version of the site that the release tag describes.
 
-A limitation of this run that I state openly: the subdomain was created 10 minutes before the test, and public DNS resolvers (1.1.1.1, 8.8.8.8) still returned the registry's placeholder address instead of the hosting server. T-11 and T-21 failed in both runs for the same reason: they fetch files with the script's own HTTP client, which resolves the name through the system DNS and timed out on the placeholder address. For the browser I pointed Chromium at the hosting server's address (`--host-resolver-rules`, option `CHROMIUM_ARGS` of the script), so the requests went to the real host with the real host name and certificate. Firefox and WebKit have no such option, so the hosted run is Chromium only; the three-browser result is the local one (run9).
+A limitation of the first two runs that I state openly: the subdomain was created 10 minutes before the test, and public DNS resolvers (1.1.1.1, 8.8.8.8) still returned the registry's placeholder address instead of the hosting server. T-11 and T-21 failed in both runs for the same reason: they fetch files with the script's own HTTP client, which resolves the name through the system DNS and timed out on the placeholder address. For the browser I pointed Chromium at the hosting server's address (`--host-resolver-rules`, option `CHROMIUM_ARGS` of the script), so the requests went to the real host with the real host name and certificate. Firefox and WebKit have no such option, so the first two hosted runs were Chromium only.
 
-| Check | Result on the hosted site |
+The table shows the first run, taken minutes after the account was created; in the final run (step 5) every row passed.
+
+| Check | Result on the hosted site, first run |
 | --- | --- |
 | Languages on desktop and mobile (kk, ru, en, zh) | T-03 PASS, T-04 PASS, T-15 PASS |
 | Navigation paths and anchors | T-08 FAIL: exception: Page.goto: Timeout 10000ms exceeded.; T-11 FAIL: exception: APIRequestContext.get: Timeout 10000ms exceeded. |
@@ -48,7 +52,6 @@ A limitation of this run that I state openly: the subdomain was created 10 minut
 
 Still open after launch:
 
-- A hosted run in Firefox and WebKit and the external-link check, once DNS has propagated.
 - An observed test on a real phone. The test with another person was only a short remote one: a friend opened the public address from his own device at 23:14 and reported on four of the eight tasks (docs/04_testing.md). It also shows that the address already resolved outside my network.
 - Lighthouse on the hosted address (NFR-06 was measured only locally).
 

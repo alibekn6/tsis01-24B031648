@@ -20,7 +20,7 @@ Two tests were reported as FAIL until 6 December, while my personal content was 
 
 ## Remaining limitations
 
-- On the host I confirmed HTTPS, the redirect, the 404 page and the security headers in Chromium only: DNS for the new subdomain had not propagated on the launch evening.
+- The first two hosted runs were limited by DNS propagation of the new subdomain; only the last run of the launch evening passed in all three browsers.
 - Only one friend tested it, remotely and briefly, and no supervision checkpoint took place.
 - Without JavaScript only the English text is shown.
 - The contact form depends on a mail client on the visitor's device.
@@ -29,6 +29,6 @@ Two tests were reported as FAIL until 6 December, while my personal content was 
 
 ## Next improvement
 
-First the open items above: a three-browser hosted run and the user test. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
+First the open items above: an observed user test and study plans. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
 
 What I take from this work: the AI was fast at code and good at finding problems, but every important result needed my own measurement. Exchanges with files, constraints and numbers gave answers I could check; the review's guesses about hosting stay on my list.
