@@ -1,4 +1,4 @@
 URL: https://alibekkk.freedev.app
-Commit: tag v1.0 (the 40-character SHA is entered in the submission form)
+Commit: v1.0
 Test credentials: not required
 Known limitations: Without JavaScript only the English text is shown and the contact form is disabled. The contact form opens the visitor's mail client (mailto:); nothing is sent from the server. Dark theme only; between 720 and 1023 px the header takes two rows. InfinityFree shows its own JavaScript and cookie check before the first page load, so tools without JavaScript cannot read the site. No achievements and no study plans are listed: none were provided for v1.0. The optional Chinese version is an AI translation that has not been reviewed by a Chinese speaker.
