@@ -9,7 +9,7 @@ const CONTACT_EMAIL = "al_anuarbek@kbtu.kz";
 
   var CONFIG = {
     recipient: CONTACT_EMAIL,
-    languages: ["kk", "ru", "en"],
+    languages: ["kk", "ru", "en", "zh"],
     defaultLanguage: "en",
     storageKey: "lang"
   };

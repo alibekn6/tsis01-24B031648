@@ -5,7 +5,7 @@ Everything published on the website (`src/`) was written for this project: no th
 | Item | Source | Owner | License |
 | --- | --- | --- | --- |
 | HTML, CSS and JavaScript in `src/` | Generated with Claude Code from my prompts (see `ai/`), reviewed and edited by me | Anuarbek Alibek | All rights reserved (personal website content) |
-| Text in `src/assets/i18n.js` (kk, ru, en) | Written by me with AI help, reviewed by me | Anuarbek Alibek | All rights reserved |
+| Text in `src/assets/i18n.js` (kk, ru, en, zh) | Written by me with AI help; kk, ru and en reviewed by me, zh translated by the AI agent (ai/exchange-08.md) and not reviewed by a Chinese speaker | Anuarbek Alibek | All rights reserved |
 | Monogram "AA" (CSS) and `src/assets/favicon.svg` | Made for this site | Anuarbek Alibek | All rights reserved |
 | Fonts | System font stacks (system sans-serif, with Inter only if it is already installed on the visitor's device; system monospace); nothing is downloaded | Operating system vendors | Used through the visitor's own system, not redistributed |
 | Photos | None | - | - |

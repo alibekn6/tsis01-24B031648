@@ -25,10 +25,10 @@ Two tests were reported as FAIL until 6 December, while my personal content was 
 - Without JavaScript only the English text is shown.
 - The contact form depends on a mail client on the visitor's device.
 - There is only a dark theme, and the header takes two rows on tablets.
-- The Kazakh and Russian texts were drafted with AI and still need my careful native reading.
+- The Kazakh and Russian texts were drafted with AI and still need my careful native reading; the optional Chinese version is an AI translation that no Chinese speaker has read.
 
 ## Next improvement
 
 First the open items above: deployment, the hosted test run and the user test. After that I would generate three static language versions (`/kk/`, `/ru/`, `/en/`) from the same dictionary with a small build script, so that search engines and visitors without JavaScript get every language, and add `hreflang` links between them.
 
-What I take from this work: the AI was fast at producing code and good at finding problems, but every important result needed my own measurement. The exchanges where I supplied files, constraints and numbers gave answers I could check; the review's guesses about hosting could not be checked from a desk and stay on my list.
+What I take from this work: the AI was fast at producing code and good at finding problems, but every important result needed my own measurement. Exchanges with files, constraints and numbers gave answers I could check; the review's guesses about hosting stay on my list.

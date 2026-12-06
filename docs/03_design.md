@@ -55,7 +55,7 @@ Only the general style was taken as inspiration; no Linear logo, text, illustrat
 
 ## Language switching
 
-1. On load, `app.js` picks the language in this order: `?lang=` in the URL, `localStorage.lang`, the first browser language that is kk, ru or en, otherwise `en`.
+1. On load, `app.js` picks the language in this order: `?lang=` in the URL, `localStorage.lang`, the first browser language that is kk, ru, en or zh, otherwise `en`.
 2. `setLang(code)` copies `I18N[code][key]` into every `[data-i18n]` element with `textContent`, and into attributes listed in `data-i18n-attr` (for example `alt`, `aria-label`, `placeholder`, `content`).
 3. It sets `<html lang>`, `document.title` and the meta description, marks the pressed button with `aria-pressed`, and saves the code in `localStorage`.
 4. Validation messages of the contact form are read from the same dictionary at the moment they are shown, so they follow the current language.

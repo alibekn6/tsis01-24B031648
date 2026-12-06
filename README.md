@@ -20,7 +20,7 @@
 
 ## Scope
 
-A static personal website in Kazakh, Russian and English: introduction, education (KBTU and previous school), subjects, activities and hobbies, projects, career plan, contact and privacy statement. It runs on InfinityFree free hosting over HTTPS, with no login, database, cookies or analytics. Details: [docs/01_requirements.md](docs/01_requirements.md).
+A static personal website in Kazakh, Russian and English, with Simplified Chinese as an optional fourth language (AI translation, not reviewed by a Chinese speaker): introduction, education (KBTU and previous school), subjects, activities and hobbies, projects, career plan, contact and privacy statement. It runs on InfinityFree free hosting over HTTPS, with no login, database, cookies or analytics. Details: [docs/01_requirements.md](docs/01_requirements.md).
 
 ## How to run
 
@@ -36,7 +36,7 @@ To publish, upload the contents of `src/` to `htdocs/` on InfinityFree (File Man
 | Path | Contents |
 | --- | --- |
 | `src/` | Website files as uploaded to `htdocs` (`index.html`, `404.html`, `assets/`) |
-| `src/assets/i18n.js` | All text in kk, ru and en |
+| `src/assets/i18n.js` | All text in kk, ru, en and zh |
 | `src/assets/app.js` | Language switching, mobile menu, contact form validation |
 | `src/assets/style.css` | Styles |
 | `tests/check_site.py` | Automated browser checks (Playwright) |

@@ -17,13 +17,14 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 
 from playwright.sync_api import sync_playwright
 
-LANGS = ["kk", "ru", "en"]
+LANGS = ["kk", "ru", "en", "zh"]  # kk, ru, en are required; zh is the optional fourth language
+LANG_LIST = ", ".join(LANGS)
 SECTIONS = ["intro", "education", "subjects", "activities", "projects", "plans", "contact", "privacy"]
 SUBJECTS_EN = ["Programming Principles 2", "Object-Oriented Programming and Design",
                "Algorithms and Data Structures", "Computer Networks", "DevOps",
                "AI-Driven Software Engineering", "Introduction to Machine Learning",
                "Blockchain"]  # inventory item C-07
-TITLE_WORD = {"kk": "ҚБТУ", "ru": "КБТУ", "en": "KBTU"}
+TITLE_WORD = {"kk": "ҚБТУ", "ru": "КБТУ", "en": "KBTU", "zh": "信息系统"}
 SAMPLES = {  # selector -> expected visible text, written by hand (not read from i18n.js)
     "kk": {"#education h2": "Білім", '.section-nav a[href="#education"]': "Білім",
            "#contact-form .submit": "Хат жобасын дайындау", "#privacy h2": "Құпиялылық",
@@ -34,6 +35,9 @@ SAMPLES = {  # selector -> expected visible text, written by hand (not read from
     "en": {"#education h2": "Education", '.section-nav a[href="#education"]': "Education",
            "#contact-form .submit": "Prepare email draft", "#privacy h2": "Privacy",
            ".skip-link": "Skip to content"},
+    "zh": {"#education h2": "教育", '.section-nav a[href="#education"]': "教育",
+           "#contact-form .submit": "生成邮件草稿", "#privacy h2": "隐私",
+           ".skip-link": "跳到正文"},
 }
 PRIVACY_WORDS = {  # regexes, case-insensitive: storage, own cookies, trackers, host cookie, omitted details
     "en": ["localStorage", "language", "no cookies", "trackers", "anti-bot", "InfinityFree",
@@ -42,9 +46,13 @@ PRIVACY_WORDS = {  # regexes, case-insensitive: storage, own cookies, trackers, 
            "не публикуются", "оценки", "телефона", "адрес", "документы", "фотографии"],
     "kk": ["localStorage", "тіл", "cookie", "орнатпайды", "трекер", "боттардан", "InfinityFree",
            "жарияланбаған", "бағалар", "телефон", "мекенжай", "құжаттар", "фотосуреттер"],
+    "zh": ["localStorage", "语言", "不设置自己的cookie", "跟踪器", "反机器人", "InfinityFree",
+           "不予公布", "成绩", "电话", "地址", "证件", "照片"],
 }
 FIELDS = [("name", "form.errorName"), ("email", "form.errorEmail"), ("message", "form.errorMessage")]
 CYRILLIC = re.compile("[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]")
+CJK = re.compile("[\u4e00-\u9fff]")
+SCRIPT = {"kk": CYRILLIC, "ru": CYRILLIC, "zh": CJK}  # letters a translated text must contain
 LANG_BUTTON = '[data-testid="lang-{}"]'
 
 MARKERS_JS = """() => {
@@ -175,7 +183,7 @@ def marker_problems(page, is_index):
         problems.append("empty title")
     if not (m["desc"] or "").strip():
         problems.append("empty meta description")
-    if m["buttons"] != ["lang-kk", "lang-ru", "lang-en"] or m["hidden"]:
+    if m["buttons"] != ["lang-" + l for l in LANGS] or m["hidden"]:
         problems.append("language buttons=%s hidden=%d" % (m["buttons"], m["hidden"]))
     if m["badImgs"]:
         problems.append("%d of %d img without alt" % (m["badImgs"], m["imgs"]))
@@ -206,7 +214,7 @@ def switching_problems(browser, url):
                 got = page.text_content(selector).strip()
                 if got != want:
                     problems.append("%s: %s is %r, expected %r" % (lang, selector, got, want))
-        if len(titles) != 3 or len(descs) != 3:
+        if len(titles) != len(LANGS) or len(descs) != len(LANGS):
             problems.append("titles/descriptions not distinct")
         if not page.evaluate("window.__noReload === true"):
             problems.append("page reloaded on switch")
@@ -232,22 +240,22 @@ def scroll_problems(browser, env, width):
 def check_markers_index(env):
     with open_page(env.browser, env.url()) as (page, log):
         problems, m = marker_problems(page, True)
-    return verdict(problems, "charset, viewport, title, 3 buttons, menu, %d img with alt, 8 sections in order" % m["imgs"])
+    return verdict(problems, "charset, viewport, title, %d language buttons, menu, %d img with alt, 8 sections in order" % (len(LANGS), m["imgs"]))
 
 
 def check_markers_404(env):
     with open_page(env.browser, env.url("404.html")) as (page, log):
         problems, m = marker_problems(page, False)
-    return verdict(problems, "charset, viewport, title %r, 3 buttons, %d img with alt" % (m["title"], m["imgs"]))
+    return verdict(problems, "charset, viewport, title %r, %d language buttons, %d img with alt" % (m["title"], len(LANGS), m["imgs"]))
 
 
 def check_switching(env):
-    return verdict(switching_problems(env.browser, env.url()), "KK, RU, EN: html lang, title, description and samples change")
+    return verdict(switching_problems(env.browser, env.url()), LANG_LIST.upper() + ": html lang, title, description and samples change")
 
 
 def check_no_english_leftovers(env):
     problems = []
-    for lang in ["kk", "ru"]:
+    for lang in [l for l in LANGS if l != "en"]:
         with open_page(env.browser, env.url("", lang)) as (page, log):
             texts, dictionary = page.evaluate(TEXT_NODES_JS), i18n(page)
         english, current = set(dictionary["en"].values()), set(dictionary[lang].values())
@@ -257,7 +265,7 @@ def check_no_english_leftovers(env):
                 problems.append("%s: still English: %r" % (lang, text[:50]))
             elif not node["translated"] and re.search(r"[A-Za-z]{3,}\s+[A-Za-z]{3,}", text):
                 problems.append("%s: hard-coded English-looking text: %r" % (lang, text[:50]))
-    return verdict(problems, "no English fallback text visible in kk or ru")
+    return verdict(problems, "no English fallback text visible in kk, ru or zh")
 
 
 def check_persistence(env):
@@ -294,6 +302,7 @@ def check_initial_order(env):
     cases = [  # (?lang=, browser locale, stored value, expected)
         ("ru", "en-US", "kk", "ru"), (None, "en-US", "kk", "kk"), (None, "ru-RU", None, "ru"),
         (None, "de-DE", None, "en"), ("xx", "en-US", "ru", "ru"), ("kk", "ru-RU", "en", "kk"),
+        (None, "zh-CN", None, "zh"), ("zh", "ru-RU", "kk", "zh"),
     ]
     problems = []
     for query, locale, stored, want in cases:
@@ -315,7 +324,7 @@ def check_bad_storage(env):
         with open_page(env.browser, env.url(), locale=locale, init_script=blocked) as (page, log):
             if html_lang(page) != want:
                 problems.append("blocked storage, locale %s -> %s (want %s)" % (locale, html_lang(page), want))
-            for lang in ["kk", "ru", "en"]:
+            for lang in LANGS:
                 page.click(LANG_BUTTON.format(lang))
                 if html_lang(page) != lang:
                     problems.append("blocked storage: button %s does not work" % lang)
@@ -345,7 +354,7 @@ def check_education_nav(env):
                         problems.append("Education section does not name KBTU")
                     if "TODO" in text:
                         problems.append("major, year of study and previous school are still TODO")
-    return verdict(problems, "Education h2 below the sticky header at 1280, 800 and 375 px in kk, ru, en")
+    return verdict(problems, "Education h2 below the sticky header at 1280, 800 and 375 px in " + LANG_LIST)
 
 
 def check_subjects(env):
@@ -359,13 +368,14 @@ def check_subjects(env):
         for card, en_name in zip(cards, SUBJECTS_EN):
             if lang == "en" and en_name not in card["name"]:
                 problems.append("en: %r is not %r" % (card["name"], en_name))
-            if lang != "en" and (not CYRILLIC.search(card["name"]) or not CYRILLIC.search(card["text"])):
+            if lang != "en" and (not SCRIPT[lang].search(card["name"]) or not SCRIPT[lang].search(card["text"])):
                 problems.append("%s: %r not translated" % (lang, en_name))
-            if len(card["text"]) < 20 or not card["text"].endswith("."):
+            stop, shortest = ("。", 12) if lang == "zh" else (".", 20)  # Chinese needs fewer characters
+            if len(card["text"]) < shortest or not card["text"].endswith(stop):
                 problems.append("%s: %r has no proper description" % (lang, en_name))
-            elif re.search(r"[.!?]\s+\S", card["text"]):
+            elif re.search(r"[.!?]\s+\S|。.", card["text"]):
                 problems.append("%s: %r has more than one sentence" % (lang, en_name))
-    return verdict(problems, "%d subjects with name and one-sentence description in kk, ru, en, nothing extra" % len(SUBJECTS_EN))
+    return verdict(problems, "%d subjects with name and one-sentence description in %s, nothing extra" % (len(SUBJECTS_EN), LANG_LIST))
 
 
 def check_project_links(env):
@@ -446,7 +456,7 @@ def check_form_errors(env):
                         problems.append("%s/%s: error on valid field %s" % (lang, label, field_id))
                 if page.url != start or page.is_visible("#form-note"):
                     problems.append("%s/%s: form was sent or navigated" % (lang, label))
-    return verdict(problems, "4 invalid cases x 3 languages: visible error next to the wrong field, aria-invalid, nothing sent")
+    return verdict(problems, "4 invalid cases x %d languages: visible error next to the wrong field, aria-invalid, nothing sent" % len(LANGS))
 
 
 def check_form_rerender(env):
@@ -454,7 +464,7 @@ def check_form_rerender(env):
     with open_page(env.browser, env.url("", "en")) as (page, log):
         texts = i18n(page)
         fill_and_submit(page, "", "", "")
-        for lang in ["kk", "ru", "en"]:
+        for lang in LANGS:
             page.click(LANG_BUTTON.format(lang))
             for field_id, key in FIELDS:
                 shown, text, aria = field_state(page, field_id)
@@ -464,7 +474,7 @@ def check_form_rerender(env):
         shown, text, aria = field_state(page, "name")
         if shown or aria == "true":
             problems.append("name error stays after a valid input")
-    return verdict(problems, "errors re-render in kk, ru, en when the language changes; fixing a field clears its error")
+    return verdict(problems, "errors re-render in %s when the language changes; fixing a field clears its error" % LANG_LIST)
 
 
 def check_mailto(env):
@@ -504,7 +514,7 @@ def check_no_hscroll(env):
     problems = []
     for width in (320, 375, 768):
         problems += scroll_problems(env.browser, env, width)
-    return verdict(problems, "no horizontal scroll and visible KK/RU/EN buttons at 320, 375, 768 px in 3 languages")
+    return verdict(problems, "no horizontal scroll and visible %s buttons at 320, 375, 768 px in %d languages" % ("/".join(LANGS).upper(), len(LANGS)))
 
 
 def check_text_200(env):
@@ -528,9 +538,9 @@ def check_text_200(env):
         if m["lines"] > 2:
             problems.append("%s: site name on %d lines" % (lang, m["lines"]))
         outside = [c["id"] for c in m["controls"] if not c["inside"]]
-        if len(m["controls"]) != 4 or outside:
+        if len(m["controls"]) != len(LANGS) + 1 or outside:
             problems.append("%s: %d controls, outside the viewport: %s" % (lang, len(m["controls"]), outside))
-    return verdict(problems, "320 px with 200% text in kk, ru, en: no horizontal scroll, name on <= 2 lines, 4 controls in view")
+    return verdict(problems, "320 px with 200%% text in %s: no horizontal scroll, name on <= 2 lines, %d controls in view" % (LANG_LIST, len(LANGS) + 1))
 
 
 def check_menu(env):
@@ -601,7 +611,7 @@ def check_privacy(env):
         missing = [w for w in PRIVACY_WORDS[lang] if not re.search(w, text, re.IGNORECASE)]
         if missing:
             problems.append("%s: missing %s" % (lang, missing))
-    return verdict(problems, "privacy text covers localStorage, own cookies, trackers, host cookie, omitted details in 3 languages")
+    return verdict(problems, "privacy text covers localStorage, own cookies, trackers, host cookie, omitted details in %d languages" % len(LANGS))
 
 
 def check_404(env):
@@ -701,7 +711,7 @@ def check_i18n_keys(env):
     unknown = sorted(k for k in used if k not in dictionary["en"])
     if unknown:
         problems.append("keys used in HTML but not defined: %s" % unknown[:4])
-    return verdict(problems, "%d keys identical in kk, ru, en; all %d keys used in HTML exist" % (len(all_keys), len(used)))
+    return verdict(problems, "%d keys identical in %s; all %d keys used in HTML exist" % (len(all_keys), LANG_LIST, len(used)))
 
 
 def check_no_todo(env):

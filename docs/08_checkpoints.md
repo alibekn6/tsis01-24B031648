@@ -5,7 +5,7 @@
 ## 01 Requirements
 
 - Scope: scope, public/private content, stories, criteria and backlog.
-- Ready: docs/01_requirements.md, docs/requirements.csv (12 FR, 8 NFR, 11 US, 15 AC, 2 iterations), docs/02_content_privacy.md.
+- Ready: docs/01_requirements.md, docs/requirements.csv (13 FR, 8 NFR, 11 US, 15 AC, 2 iterations), docs/02_content_privacy.md.
 - Teacher checkpoint: TODO (date and feedback, or "did not take place").
 - Changes after it: TODO. (Changes after the AI planning review are recorded in ai/exchange-01.md.)
 

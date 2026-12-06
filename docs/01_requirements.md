@@ -1,6 +1,6 @@
 # Requirements baseline
 
-Task T1. Written before any code was generated. The full list with stable IDs is in [requirements.csv](requirements.csv): 12 FR, 8 NFR, 11 US and 15 AC, split into two iterations. The first draft (11 FR, 10 US, 12 AC) was reviewed in AI exchange 01 ([ai/exchange-01.md](../ai/exchange-01.md)); FR-12, US-11, AC-13, AC-14 and AC-15 and several rewordings came from that review.
+Task T1. Written before any code was generated. The full list with stable IDs is in [requirements.csv](requirements.csv): 13 FR, 8 NFR, 11 US and 15 AC, split into two iterations. The first draft (11 FR, 10 US, 12 AC) was reviewed in AI exchange 01 ([ai/exchange-01.md](../ai/exchange-01.md)); FR-12, US-11, AC-13, AC-14 and AC-15 and several rewordings came from that review.
 
 ## Target audience
 
@@ -60,7 +60,7 @@ In scope:
 - No blog, CMS, database, comments or analytics.
 - No paid custom domain.
 - No grades, transcripts, certificates as files, phone number or home address.
-- No languages beyond kk, ru and en in this release.
+- No languages beyond kk, ru, en and the optional zh in this release. (Until 6 December this line excluded every additional language; Chinese was added on that day as FR-13.)
 
 ## Backlog and iterations
 
@@ -78,11 +78,12 @@ Priorities use MoSCoW-style levels from requirements.csv (high = must, medium = 
 | 8 | 404 page | FR-11 | low | 2 | done |
 | 9 | Performance and security pass (.htaccess, HTTPS, headers) | NFR-05, NFR-06, AC-14 | high | 2 | done locally; hosted check open |
 | 10 | Deployment to InfinityFree and hosted tests | Task T8 | high | 2 | open |
+| 11 | Optional fourth language: Simplified Chinese | FR-13 | low | 2 | done (AI translation, AI exchange 08; no review by a Chinese speaker) |
 
 **Iteration 1 (5 December 2026):** structure, language switching, responsive layout and accessibility basics. Goal: a local version that passes the automated marker checks.
 
 **Iteration 2 (5-6 December 2026):** remaining content sections, contact form, 404, security and performance pass, agentic review fixes, deployment and hosted tests.
 
-Changes between the iterations that were not in the first plan: the complete visual redesign in a dark Linear-inspired style (my decision after seeing the first version, AI exchange 04), the fix for enlarged text (D-03 ... D-05) and the nine changes that came out of the agentic review (docs/05_ai_review.md). On 6 December the placeholders were replaced with my real facts, two subjects were added (Introduction to Machine Learning, Blockchain), and the achievements and study-plan blocks were removed because I had nothing verified to put there.
+Changes between the iterations that were not in the first plan: the complete visual redesign in a dark Linear-inspired style (my decision after seeing the first version, AI exchange 04), the fix for enlarged text (D-03 ... D-05) and the nine changes that came out of the agentic review (docs/05_ai_review.md). On 6 December the placeholders were replaced with my real facts, two subjects were added (Introduction to Machine Learning, Blockchain), and the achievements and study-plan blocks were removed because I had nothing verified to put there. The same day I added Simplified Chinese as an optional fourth language (FR-13), which the assignment encourages; it has no acceptance criterion of its own and is covered by extending the language checks of AC-01, AC-02, AC-05, AC-07, AC-09 and AC-11 to `zh`.
 
 What changed after each supervision checkpoint is recorded in [08_checkpoints.md](08_checkpoints.md).

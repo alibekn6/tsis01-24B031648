@@ -4,7 +4,7 @@ Task T2. This file is the single source of facts for the website. A fact that is
 
 ## Content inventory (kk, ru, en)
 
-Every text item exists in all three languages in `src/assets/i18n.js` (same key in `kk`, `ru`, `en`). The English text is written first, the Russian and Kazakh versions are translated with AI help and then reviewed by the student.
+Every text item exists in the three required languages in `src/assets/i18n.js` (same key in `kk`, `ru`, `en`). Since 6 December 2026 the same keys also exist in Simplified Chinese (`zh`), an optional fourth language: it was translated from the English text by the AI agent (ai/exchange-08.md), I checked the key set, the facts and the layout with the tests, but the wording has not been reviewed by a Chinese speaker. The English text is written first, the Russian and Kazakh versions are translated with AI help and then reviewed by the student.
 
 | # | Item | Section | kk | ru | en | Source | Owner |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # AI workflow and agentic review
 
-Task T7. Seven AI exchanges are preserved in [ai/](../ai/) with the exact prompt, the complete final response, what I used, the problems I found, my changes and the verification sources. Tool: Claude Code 2.1.337 in headless mode (`claude -p`), model claude-sonnet-5-5, on 5 December 2026.
+Task T7. Eight AI exchanges are preserved in [ai/](../ai/) with the exact prompt, the complete final response, what I used, the problems I found, my changes and the verification sources. Tool: Claude Code 2.1.337 in headless mode (`claude -p`), model claude-sonnet-5-5, on 5 and 6 December 2026.
 
 | # | Stage | What I asked for | Result |
 | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ Task T7. Seven AI exchanges are preserved in [ai/](../ai/) with the exact prompt
 | 05 | debugging | Root cause and fix of the header overflow with enlarged text (D-03) | CSS fix, regression check T-27, a second defect predicted |
 | 06 | refactoring | app.js in named parts, missing-key warning, no visible change | Pixel-identical screenshots, tests unchanged |
 | 07 | review | Independent review: requirements, security, accessibility, maintainability, translations | 12 findings, decided below |
+| 08 | implementation | Simplified Chinese as an optional fourth language: dictionary, button, language list | 92 keys in `zh`, one button in two pages, one line in app.js; tests extended by me, 27/27 |
 
 ## Context given to the agent
 
