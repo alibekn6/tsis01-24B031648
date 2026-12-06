@@ -22,7 +22,7 @@ T-20   AC-12          error-handling  PASS    custom 404 in ru with a link to /;
 T-21   AC-14          security        PASS    no http:// in src, href, CSS url() or scripts (6 files scanned)
 T-22   AC-14          deployed        PASS    no console errors, failed requests, error responses or http:// requests on index and 404
 T-23   AC-14          deployed        PASS    n/a: BASE_URL is not https; run against the hosted address to test the redirect
-T-24   -              content         PASS    90 keys identical in kk, ru, en; all 84 keys used in HTML exist
+T-24   -              content         PASS    92 keys identical in kk, ru, en; all 86 keys used in HTML exist
 T-25   -              content         PASS    no TODO placeholders and a real recipient address
 T-26   AC-01,AC-09    compatibility   PASS    language switching and 375 px layout OK in: chromium, firefox, webkit
 T-27   AC-09          responsive      PASS    320 px with 200% text in kk, ru, en: no horizontal scroll, name on <= 2 lines, 4 controls in view
