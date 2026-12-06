@@ -72,7 +72,7 @@ window.I18N = {
     "projects.tagNotes": "Конспект",
 
     "plans.heading": "Жоспарлар",
-    "plans.career": "Мақсатым — ірі компаниялардың жұмысын жақсартуға көмектесетін құралдар жасайтын инженер болып жұмыс істеу.",
+    "plans.career": "Инженерия арқылы әлемдік ауқымдағы мәселелерді шешу.",
 
     "contact.heading": "Байланыс",
     "contact.github": "GitHub-тағы профилім: alibekn6",
@@ -177,7 +177,7 @@ window.I18N = {
     "projects.tagNotes": "Заметки",
 
     "plans.heading": "Планы",
-    "plans.career": "Моя цель — работать инженером и создавать инструменты, которые помогают крупным компаниям работать лучше.",
+    "plans.career": "Решать задачи мирового масштаба с помощью инженерии.",
 
     "contact.heading": "Контакты",
     "contact.github": "Мой профиль на GitHub: alibekn6",
@@ -282,7 +282,7 @@ window.I18N = {
     "projects.tagNotes": "Notes",
 
     "plans.heading": "Plans",
-    "plans.career": "My goal is to work as an engineer who builds tools that help large companies run better.",
+    "plans.career": "To solve world-scale problems through engineering.",
 
     "contact.heading": "Contact",
     "contact.github": "My GitHub profile: alibekn6",
