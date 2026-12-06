@@ -49,7 +49,7 @@ A limitation of this run that I state openly: the subdomain was created 10 minut
 Still open after launch:
 
 - A hosted run in Firefox and WebKit and the external-link check, once DNS has propagated.
-- A check on a real phone and the manual test with another person ([evidence/manual-test-sheet.md](evidence/manual-test-sheet.md)); neither was done before the deadline.
+- An observed test on a real phone. The test with another person was only a short remote one: a friend opened the public address from his own device at 23:14 and reported on four of the eight tasks (docs/04_testing.md). It also shows that the address already resolved outside my network.
 - Lighthouse on the hosted address (NFR-06 was measured only locally).
 
 ## Hosting limitations

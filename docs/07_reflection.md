@@ -21,7 +21,7 @@ Two tests were reported as FAIL until 6 December, while my personal content was 
 ## Remaining limitations
 
 - On the host I confirmed HTTPS, the redirect, the 404 page and the security headers in Chromium only: DNS for the new subdomain had not propagated on the launch evening.
-- No other person has tested it, and no supervision checkpoint took place.
+- Only one friend tested it, remotely and briefly, and no supervision checkpoint took place.
 - Without JavaScript only the English text is shown.
 - The contact form depends on a mail client on the visitor's device.
 - Dark theme only; the header takes two rows on tablets.

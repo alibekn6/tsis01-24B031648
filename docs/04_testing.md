@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-Task T6. All results are in [tests.csv](tests.csv): 37 executed tests, each with its acceptance criterion, steps, expected and actual result, date, evidence and fix. Every AC-01 ... AC-15 has at least one test. **Status on 6 December 2026: 36 PASS, 1 FAIL.** The one FAIL is T-37, the complete run on the hosted site, where 24 of 27 checks passed in the first run and 25 of 27 in the second. Until 6 December two tests (T-08, T-25) were reported as FAIL because the personal content was still placeholders (defects D-01, D-02); they pass since the real facts were entered. The other rows are the local results plus the hosted redirect test T-23. Hosted run T-37: 24 of 27 checks passed in Chromium on https://alibekkk.freedev.app (details and the DNS limitation in [06_deployment.md](06_deployment.md)). The test with another person has not been done and is listed as open below.
+Task T6. All results are in [tests.csv](tests.csv): 42 executed tests, each with its acceptance criterion, steps, expected and actual result, date, evidence and fix. Every AC-01 ... AC-15 has at least one test. **Status on 6 December 2026: 40 PASS, 2 FAIL.** The two FAIL rows are T-42, a privacy question in the test with another person, and T-37, the complete run on the hosted site, where 24 of 27 checks passed in the first run and 25 of 27 in the second. Until 6 December two tests (T-08, T-25) were reported as FAIL because the personal content was still placeholders (defects D-01, D-02); they pass since the real facts were entered. The other rows are the local results plus the hosted redirect test T-23. Hosted run T-37: 24 of 27 checks passed in Chromium on https://alibekkk.freedev.app (details and the DNS limitation in [06_deployment.md](06_deployment.md)). The test with another person was done in a short remote form (below).
 
 ## Automated checks
 
@@ -12,7 +12,7 @@ Task T6. All results are in [tests.csv](tests.csv): 37 executed tests, each with
 - **Lighthouse** (T-36): version 12, mobile, simulated slow 4G, against the local host-like server: performance 100, accessibility 100, best practices 100, SEO 100; first contentful paint 0.9 s; total size 70 KiB ([evidence/lighthouse-local-mobile.json](evidence/lighthouse-local-mobile.json)). No accessibility, best-practice or SEO audit failed; the remaining performance hints are advisory (unminified CSS and JS, compression and cache lifetime, which depend on the server). This is a local measurement; NFR-06 will be measured again on the hosted site.
 - **Scripted spot checks** (T-28 ... T-35): [tests/verify_review.py](../tests/verify_review.py) reproduces the review findings before and after the fixes (missing dictionary, menu focus, stale mail draft, border contrast); a pixel comparison of six screenshots before and after the refactoring; the page with JavaScript disabled; the site under its real Content-Security-Policy.
 
-Coverage by category (tests.csv): navigation 4, language 5, responsive 3, links 2, forms 4, accessibility 7, browser compatibility 2, error handling 5, security 2, deployed 3.
+Coverage by category (tests.csv): navigation 5, language 7, responsive 3, links 2, forms 6, accessibility 7, browser compatibility 2, error handling 5, security 2, deployed 3.
 
 What automation cannot judge, and who checks it instead:
 
@@ -25,7 +25,19 @@ What automation cannot judge, and who checks it instead:
 
 ## Manual user testing
 
-**Not done yet (status 6 December 2026).** The assignment requires manual testing with at least one other person. The task sheet is ready: [evidence/manual-test-sheet.md](evidence/manual-test-sheet.md) (eight tasks M-1 ... M-8: language switching, reading Kazakh and Russian text aloud, finding the previous school, opening a project, the mobile menu, the contact form, the privacy statement). The tester's role, device, results and comments will be recorded here and as tests in tests.csv after the session. Nothing is reported for it now because it has not happened.
+**Done on 6 December 2026 with one other person, in a short form.** Tester: a friend (not from the course), on his own device, on the hosted site, about three minutes (23:14-23:16, UTC+5). I sent him the tasks of [evidence/manual-test-sheet.md](evidence/manual-test-sheet.md) as a message and he answered in the chat, so I did not watch him and could not ask follow-up questions. His screenshots are not published because they show his name and email address.
+
+| Task | What the tester reported | Result |
+| --- | --- | --- |
+| M-1 language switching | KK, RU and EN switch and work | PASS (T-38) |
+| M-2, M-3 Kazakh and Russian wording | No mistakes or strange phrases noticed | PASS (T-39) |
+| M-4 find the previous school | Not reported | not done |
+| M-5 open a project and return | Not reported | not done |
+| M-6 mobile menu | Not reported; he reached the Contact section, I do not know how | not done |
+| M-7 contact form | Empty form: three Kazakh error messages under the fields, nothing sent. Valid input: the Kazakh note with the fallback address appeared | PASS (T-40, T-41) |
+| M-8 privacy | "Nothing special, it stores nothing": right about cookies and tracking, but he did not notice that the language choice is stored | FAIL (T-42) |
+
+What this session does not show: the device and browser (he did not say), the wrong-email case on its own, whether the mail app opened, and tasks M-4 to M-6. It is one quick remote check by a friend, not an observed usability test. What I learned from it: the form errors are understood at once, and the privacy section does not make the one stored item (the language) noticeable.
 
 My own manual checks so far (alone, on a laptop, with screenshots): the three languages on desktop 1280 px and mobile 375 px, the opened mobile menu, form errors, the 404 page, the page without JavaScript, text enlarged to 200%. Screenshots: `evidence/final-*.png`, `evidence/defects/`.
 
